@@ -243,16 +243,17 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 44px;font-family:var(--mono
 <footer id="foot"></footer>
 
 <script>
-const D={"arms":[{"k":"base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[0,10],"qr":[6,10],"sa":[7,10]}},{"k":"prompt","name":"RULES prompt","lev":["P"],"kind":"m","cost":0,"min":0,"prompt":true,"o":{"nh":[7,10],"qr":[7,10],"sa":[9,10]},"h":{"nh":[8,10],"qr":[7,10],"sa":[9,10]}},{"k":"sdpo","name":"SDPO","lev":["D"],"kind":"m","cost":1.04,"min":25,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[1,10],"sa":[9,10]}},{"k":"sft","name":"LoRA fine-tune","lev":["F"],"kind":"m","cost":0.33,"min":8,"prompt":false,"o":{"nh":[8,10],"qr":[9,10],"sa":[3,10]},"h":{"nh":[7,10],"qr":[9,10],"sa":[3,10]}},{"k":"sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[10,10],"qr":[6,10],"sa":[10,10]},"h":{"nh":[10,10],"qr":[6,10],"sa":[10,10]}},{"k":"sft_prompt","name":"Fine-tune + prompt","lev":["F","P"],"kind":"m","cost":0.33,"min":8,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[4,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo","name":"Fine-tune + SDPO","lev":["F","D"],"kind":"m","cost":1.38,"min":33,"prompt":false,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[8,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo_prompt","name":"Fine-tune + SDPO + prompt","lev":["F","D","P"],"kind":"m","cost":1.38,"min":33,"prompt":true,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[5,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[7,10],"qr":[10,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[10,10],"sa":[8,10]}},{"k":"compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[10,10],"qr":[7,10],"sa":[6,10]},"h":{"nh":[9,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo","name":"Composed edit + SDPO","lev":["E*","D"],"kind":"m","cost":129.91,"min":685,"prompt":false,"o":{"nh":[7,9],"qr":[7,10],"sa":[6,10]},"h":{"nh":[7,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo_prompt","name":"Composed edit + SDPO + prompt","lev":["E*","D","P"],"kind":"m","cost":129.91,"min":685,"prompt":true,"o":{"nh":[9,10],"qr":[6,10],"sa":[7,10]},"h":{"nh":[8,10],"qr":[6,10],"sa":[7,10]}},{"k":"compose_sft","name":"Composed edit + fine-tune","lev":["E*","F"],"kind":"m","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[4,10],"sa":[3,10]},"h":{"nh":[9,10],"qr":[4,10],"sa":[3,10]}},{"k":"compose_sft_sdpo","name":"Composed edit + fine-tune + SDPO","lev":["E*","F","D"],"kind":"m","cost":130.25,"min":693,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[7,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[5,9]}},{"k":"compose_sft_prompt","name":"Composed edit + fine-tune + prompt","lev":["E*","F","P"],"kind":"m","cost":129.2,"min":668,"prompt":true,"o":{"nh":[10,10],"qr":[1,10],"sa":[0,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[0,10]}},{"k":"compose_all","name":"All four levers","lev":["E*","F","D","P"],"kind":"m","cost":130.25,"min":693,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[7,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_nh_all","name":"Need-to-haves edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[10,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[10,10],"qr":[5,10],"sa":[7,10]}},{"k":"edit_qr_all","name":"Quantify edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[1,10],"qr":[8,10],"sa":[5,10]},"h":{"nh":[1,10],"qr":[8,10],"sa":[4,10]}},{"k":"edit_sa_all","name":"Skill-align edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[0,10],"qr":[3,10],"sa":[8,10]},"h":{"nh":[0,10],"qr":[3,10],"sa":[8,10]}},{"k":"edit_inti_nh_all","name":"Need-to-haves edit, run 2","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[4,10],"qr":[2,10],"sa":[5,10]},"h":{"nh":[4,10],"qr":[2,10],"sa":[5,10]}},{"k":"edit","name":"Three edits, routed","lev":["3E"],"kind":"o","cost":128.87,"min":660,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}},{"k":"edit_sft","name":"Three edits, routed + fine-tune","lev":["3E","F"],"kind":"o","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}}],"big":[{"k":"big_base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,40,0,8.8],"qr":[8,40,10.5,34.8],"sa":[13,28,29.5,64.2]},"h":{"nh":[0,40,0,8.8],"qr":[8,39,10.8,35.5],"sa":[13,28,29.5,64.2]}},{"k":"big_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[32,40,65.2,89.5],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[37,40,80.1,97.4],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]}},{"k":"big_compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[38,40,83.5,98.6],"qr":[23,40,42.2,71.5],"sa":[20,28,52.9,84.7]},"h":{"nh":[33,40,68.0,91.3],"qr":[24,40,44.6,73.7],"sa":[20,28,52.9,84.7]}},{"k":"big_sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[40,40,91.2,100.0],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[40,40,91.2,100.0],"qr":[32,40,65.2,89.5],"sa":[28,28,87.9,100.0]}}],"gpu":2.5,"cEdit":42.96,"cSft":0.33,"cSdpo":1.04,"editApi":33.79,"qBase":0.004,"qPrompt":0.0002,"qFrontier":0.057,"hscq":[["base","Qwen3-8B base",[],[33,15],[0,20]],["edit","Three edits, routed",["3E"],[44,9],[0,20]],["sft","LoRA fine-tune",["F"],[40,10],[14,22]],["sdpo","SDPO",["D"],[77,13],[15,20]],["prompt","RULES prompt",["P"],[70,23],[20,20]],["sdpo_prompt","SDPO + prompt",["D","P"],[75,28],[20,20]],["sft_prompt","Fine-tune + prompt",["F","P"],[null,0],[23,22]]],"inti":[["Sonnet 4.6",[71.1,873,1228],{"hs":[21.2,52],"cq":[38.9,54],"nh":[0,23],"qr":[50,24],"sa":[45,20]}],["Opus 5.5",[70.8,985,1391],{"hs":[26.6,64],"cq":[21.4,42],"nh":[5.6,18],"qr":[76.5,34],"sa":[22.2,18]}],["Fable 5",[70.6,966,1368],{"hs":[23.4,64],"cq":[16,50],"nh":[0,20],"qr":[76.7,30],"sa":[27.8,18]}],["Gemini 4 Carbon",[69.3,852,1230],{"hs":[22,50],"cq":[33.9,56],"nh":[10,20],"qr":[37,27],"sa":[21.1,19]}],["Gemini 4 Argon",[68.7,298,434],{"hs":[40,20],"cq":[33.3,18],"nh":[0,8],"qr":[57.1,7],"sa":[37.5,8]}],["Opus 4.8",[68.5,900,1314],{"hs":[27.6,58],"cq":[16.7,48],"nh":[14.3,21],"qr":[65.4,26],"sa":[21.7,23]}],["Kimi K3.1 Pro",[66.6,527,791],{"hs":[22.2,36],"cq":[20.8,24],"nh":[33.3,15],"qr":[28.6,21],"sa":[41.7,12]}],["GPT-6.1 Terra Pro",[63.7,588,923],{"hs":[7.9,38],"cq":[15.6,32],"nh":[5.9,17],"qr":[20,20],"sa":[21.4,14]}]],"rj":{"nh":[6,85],"qr":[48,103],"sa":[19,89],"hs":[16,103],"cq":[48,157]},"agree":{"n":1092,"agree":1042,"strictOnly":32,"cheapOnly":15,"other":3,"r":0.958,"cells":66,"panels":[["Matched panel, first 7 arms",210,202],["Matched panel, next 8 arms",240,233],["Matched panel, last 7 arms",210,191],["Power check",432,416]]},"front":[{"name":"Sonnet 4.6","o":{"nh":[1,13],"qr":[3,10],"sa":[3,12]},"pub":{"nh":[0,23],"qr":[50,24],"sa":[45,20]}},{"name":"Opus 5.5","o":{"nh":[2,12],"qr":[9,14],"sa":[2,13]},"pub":{"nh":[5.6,18],"qr":[76.5,34],"sa":[22.2,18]}},{"name":"Fable 5","o":{"nh":[0,11],"qr":[8,13],"sa":[1,14]},"pub":{"nh":[0,20],"qr":[76.7,30],"sa":[27.8,18]}},{"name":"Gemini 4 Carbon","o":{"nh":[0,10],"qr":[4,13],"sa":[4,12]},"pub":{"nh":[10,20],"qr":[37,27],"sa":[21.1,19]}},{"name":"Gemini 4 Argon","o":{"nh":[0,10],"qr":[8,15],"sa":[2,9]},"pub":{"nh":[0,8],"qr":[57.1,7],"sa":[37.5,8]}},{"name":"Opus 4.8","o":{"nh":[0,9],"qr":[5,12],"sa":[3,11]},"pub":{"nh":[14.3,21],"qr":[65.4,26],"sa":[21.7,23]}},{"name":"Kimi K3.1 Pro","o":{"nh":[1,10],"qr":[7,15],"sa":[3,11]},"pub":{"nh":[33.3,15],"qr":[28.6,21],"sa":[41.7,12]}},{"name":"GPT-6.1 Terra Pro","o":{"nh":[2,10],"qr":[4,11],"sa":[1,7]},"pub":{"nh":[5.9,17],"qr":[20,20],"sa":[21.4,14]}}],"frontm":[{"name":"Opus 5.5","base":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"prompt":{"nh":[10,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"hprompt":{"nh":[10,10],"qr":[10,10],"sa":[10,10]}},{"name":"Fable 5","base":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"prompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"hprompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]}},{"name":"Opus 4.8","base":{"nh":[0,10],"qr":[8,10],"sa":[6,10]},"prompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[8,10],"sa":[6,10]},"hprompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]}},{"name":"Sonnet 4.6","base":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"prompt":{"nh":[8,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"hprompt":{"nh":[8,10],"qr":[10,10],"sa":[10,10]}}],"asof":"2026-12-08 18:40 UTC"};
+const D={"arms":[{"k":"base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[0,10],"qr":[6,10],"sa":[7,10]}},{"k":"prompt","name":"RULES prompt","lev":["P"],"kind":"m","cost":0,"min":0,"prompt":true,"o":{"nh":[7,10],"qr":[7,10],"sa":[9,10]},"h":{"nh":[8,10],"qr":[7,10],"sa":[9,10]}},{"k":"sdpo","name":"SDPO","lev":["D"],"kind":"m","cost":1.04,"min":25,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[1,10],"sa":[9,10]}},{"k":"sft","name":"LoRA fine-tune","lev":["F"],"kind":"m","cost":0.33,"min":8,"prompt":false,"o":{"nh":[8,10],"qr":[9,10],"sa":[3,10]},"h":{"nh":[7,10],"qr":[9,10],"sa":[3,10]}},{"k":"sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[10,10],"qr":[6,10],"sa":[10,10]},"h":{"nh":[10,10],"qr":[6,10],"sa":[10,10]}},{"k":"sft_prompt","name":"Fine-tune + prompt","lev":["F","P"],"kind":"m","cost":0.33,"min":8,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[4,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo","name":"Fine-tune + SDPO","lev":["F","D"],"kind":"m","cost":1.38,"min":33,"prompt":false,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[8,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo_prompt","name":"Fine-tune + SDPO + prompt","lev":["F","D","P"],"kind":"m","cost":1.38,"min":33,"prompt":true,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[5,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[7,10],"qr":[10,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[10,10],"sa":[8,10]}},{"k":"compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[10,10],"qr":[7,10],"sa":[6,10]},"h":{"nh":[9,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo","name":"Composed edit + SDPO","lev":["E*","D"],"kind":"m","cost":129.91,"min":685,"prompt":false,"o":{"nh":[7,9],"qr":[7,10],"sa":[6,10]},"h":{"nh":[7,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo_prompt","name":"Composed edit + SDPO + prompt","lev":["E*","D","P"],"kind":"m","cost":129.91,"min":685,"prompt":true,"o":{"nh":[9,10],"qr":[6,10],"sa":[7,10]},"h":{"nh":[8,10],"qr":[6,10],"sa":[7,10]}},{"k":"compose_sft","name":"Composed edit + fine-tune","lev":["E*","F"],"kind":"m","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[4,10],"sa":[3,10]},"h":{"nh":[9,10],"qr":[4,10],"sa":[3,10]}},{"k":"compose_sft_sdpo","name":"Composed edit + fine-tune + SDPO","lev":["E*","F","D"],"kind":"m","cost":130.25,"min":693,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[7,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[5,9]}},{"k":"compose_sft_prompt","name":"Composed edit + fine-tune + prompt","lev":["E*","F","P"],"kind":"m","cost":129.2,"min":668,"prompt":true,"o":{"nh":[10,10],"qr":[1,10],"sa":[0,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[0,10]}},{"k":"compose_all","name":"All four levers","lev":["E*","F","D","P"],"kind":"m","cost":130.25,"min":693,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[7,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_nh_all","name":"Need-to-haves edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[10,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[10,10],"qr":[5,10],"sa":[7,10]}},{"k":"edit_qr_all","name":"Quantify edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[1,10],"qr":[8,10],"sa":[5,10]},"h":{"nh":[1,10],"qr":[8,10],"sa":[4,10]}},{"k":"edit_sa_all","name":"Skill-align edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[0,10],"qr":[3,10],"sa":[8,10]},"h":{"nh":[0,10],"qr":[3,10],"sa":[8,10]}},{"k":"edit_inti_nh_all","name":"Need-to-haves edit, run 2","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[4,10],"qr":[2,10],"sa":[5,10]},"h":{"nh":[4,10],"qr":[2,10],"sa":[5,10]}},{"k":"edit","name":"Three edits, routed","lev":["3E"],"kind":"o","cost":128.87,"min":660,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}},{"k":"edit_sft","name":"Three edits, routed + fine-tune","lev":["3E","F"],"kind":"o","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}}],"big":[{"k":"big_base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,40,0,8.8],"qr":[8,40,10.5,34.8],"sa":[13,28,29.5,64.2]},"h":{"nh":[0,40,0,8.8],"qr":[8,39,10.8,35.5],"sa":[13,28,29.5,64.2]}},{"k":"big_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[32,40,65.2,89.5],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[37,40,80.1,97.4],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]}},{"k":"big_compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[38,40,83.5,98.6],"qr":[23,40,42.2,71.5],"sa":[20,28,52.9,84.7]},"h":{"nh":[33,40,68.0,91.3],"qr":[24,40,44.6,73.7],"sa":[20,28,52.9,84.7]}},{"k":"big_sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[40,40,91.2,100.0],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[40,40,91.2,100.0],"qr":[32,40,65.2,89.5],"sa":[28,28,87.9,100.0]}}],"gpu":2.5,"cEdit":42.96,"cSft":0.33,"cSdpo":1.04,"editApi":33.79,"qBase":0.004,"qPrompt":0.0002,"hscq":[["base","Qwen3-8B base",[],[33,15],[0,20]],["edit","Three edits, routed",["3E"],[44,9],[0,20]],["sft","LoRA fine-tune",["F"],[40,10],[14,22]],["sdpo","SDPO",["D"],[77,13],[15,20]],["prompt","RULES prompt",["P"],[70,23],[20,20]],["sdpo_prompt","SDPO + prompt",["D","P"],[75,28],[20,20]],["sft_prompt","Fine-tune + prompt",["F","P"],[null,0],[23,22]]],"inti":[["Sonnet 4.6",[71.1,873,1228],{"hs":[21.2,52],"cq":[38.9,54],"nh":[0,23],"qr":[50,24],"sa":[45,20]}],["Opus 5.5",[70.8,985,1391],{"hs":[26.6,64],"cq":[21.4,42],"nh":[5.6,18],"qr":[76.5,34],"sa":[22.2,18]}],["Fable 5",[70.6,966,1368],{"hs":[23.4,64],"cq":[16,50],"nh":[0,20],"qr":[76.7,30],"sa":[27.8,18]}],["Gemini 4 Carbon",[69.3,852,1230],{"hs":[22,50],"cq":[33.9,56],"nh":[10,20],"qr":[37,27],"sa":[21.1,19]}],["Gemini 4 Argon",[68.7,298,434],{"hs":[40,20],"cq":[33.3,18],"nh":[0,8],"qr":[57.1,7],"sa":[37.5,8]}],["Opus 4.8",[68.5,900,1314],{"hs":[27.6,58],"cq":[16.7,48],"nh":[14.3,21],"qr":[65.4,26],"sa":[21.7,23]}],["Kimi K3.1 Pro",[66.6,527,791],{"hs":[22.2,36],"cq":[20.8,24],"nh":[33.3,15],"qr":[28.6,21],"sa":[41.7,12]}],["GPT-6.1 Terra Pro",[63.7,588,923],{"hs":[7.9,38],"cq":[15.6,32],"nh":[5.9,17],"qr":[20,20],"sa":[21.4,14]}]],"rj":{"nh":[6,85],"qr":[48,103],"sa":[19,89],"hs":[16,103],"cq":[48,157]},"agree":{"n":1092,"agree":1042,"strictOnly":32,"cheapOnly":15,"other":3,"r":0.958,"cells":66,"panels":[["Matched panel, first 7 arms",210,202],["Matched panel, next 8 arms",240,233],["Matched panel, last 7 arms",210,191],["Power check",432,416]]},"front":[{"name":"Sonnet 4.6","o":{"nh":[1,13],"qr":[3,10],"sa":[3,12]},"pub":{"nh":[0,23],"qr":[50,24],"sa":[45,20]}},{"name":"Opus 5.5","o":{"nh":[2,12],"qr":[9,14],"sa":[2,13]},"pub":{"nh":[5.6,18],"qr":[76.5,34],"sa":[22.2,18]}},{"name":"Fable 5","o":{"nh":[0,11],"qr":[8,13],"sa":[1,14]},"pub":{"nh":[0,20],"qr":[76.7,30],"sa":[27.8,18]}},{"name":"Gemini 4 Carbon","o":{"nh":[0,10],"qr":[4,13],"sa":[4,12]},"pub":{"nh":[10,20],"qr":[37,27],"sa":[21.1,19]}},{"name":"Gemini 4 Argon","o":{"nh":[0,10],"qr":[8,15],"sa":[2,9]},"pub":{"nh":[0,8],"qr":[57.1,7],"sa":[37.5,8]}},{"name":"Opus 4.8","o":{"nh":[0,9],"qr":[5,12],"sa":[3,11]},"pub":{"nh":[14.3,21],"qr":[65.4,26],"sa":[21.7,23]}},{"name":"Kimi K3.1 Pro","o":{"nh":[1,10],"qr":[7,15],"sa":[3,11]},"pub":{"nh":[33.3,15],"qr":[28.6,21],"sa":[41.7,12]}},{"name":"GPT-6.1 Terra Pro","o":{"nh":[2,10],"qr":[4,11],"sa":[1,7]},"pub":{"nh":[5.9,17],"qr":[20,20],"sa":[21.4,14]}}],"frontm":[{"name":"Opus 5.5","base":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"prompt":{"nh":[10,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"hprompt":{"nh":[10,10],"qr":[10,10],"sa":[10,10]},"short":"O5.5","qbase":0.022,"qprompt":0.0335},{"name":"Fable 5","base":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"prompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[7,10]},"hprompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"short":"F5","qbase":0.0392,"qprompt":0.0487},{"name":"Opus 4.8","base":{"nh":[0,10],"qr":[8,10],"sa":[6,10]},"prompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[8,10],"sa":[6,10]},"hprompt":{"nh":[9,10],"qr":[10,10],"sa":[10,10]},"short":"O4.8","qbase":0.0148,"qprompt":0.0211},{"name":"Sonnet 4.6","base":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"prompt":{"nh":[8,10],"qr":[10,10],"sa":[10,10]},"hbase":{"nh":[0,10],"qr":[9,10],"sa":[8,10]},"hprompt":{"nh":[8,10],"qr":[10,10],"sa":[10,10]},"short":"S4.6","qbase":0.0047,"qprompt":0.0068}],"asof":"2026-12-08 19:30 UTC"};
 
 const T={
 style:'',
 foot:'Strict judge: claude-opus-5-5. Cheap judge: Claude Haiku. Base model: Qwen3-8B.',
 ov:{
   info:{
-    frontier:'The highest-scoring single model. Ties go to the lower build cost.',
+    frontier:'The highest score on this tab, hosted models included. Ties go to the lower build cost.',
     weights:'The highest-scoring arm that needs no system prompt, excluding the Frontier pick.',
-    free:'The highest-scoring arm with a $0 build cost.'
+    self:'The highest-scoring 8B arm. You host it yourself.',
+    free:'The highest-scoring 8B arm with a $0 build cost.'
   },
   subTie:(s,u,n,cost,name2,cost2)=>n===1
     ? `${s}${u==='idx'?' on the index':' pass rate'}. Ties ${name2} at ${cost} instead of ${cost2}.`
@@ -261,17 +262,20 @@ ov:{
   subWeights:(s,u,cost,time)=>`${s}${u==='idx'?' on the index':' pass rate'} with no system prompt. ${cost} to build.`,
   subFree:(s,u,gain)=>`${s}${u==='idx'?' on the index':' pass rate'} for $0. ${gain} points over the base model.`,
   subBase:(s,u)=>`${s}${u==='idx'?' on the index':' pass rate'}. The base model, and the reference for every gain.`,
+  subHosted:(s,u,q,n)=>`${s}${u==='idx'?' on the index':' pass rate'}. A hosted model at about ${q} per query.${n?` ${n} other ${n===1?'entry matches':'entries match'} it.`:''}`,
+  subSelf:(s,u,build,q)=>`${s}${u==='idx'?' on the index':' pass rate'}. ${build} to build, about ${q} per query.`,
   axisCost:'One-time build cost per arm (USD, log scale)',
   axisTime:'Build time per arm (log scale)',
+  axisQuery:'Cost per query (USD, log scale)',
   ref:v=>`8 frontier models, same judge: ${v}`,
   find:{
-    index:'<b>TL;DR:</b> The RULES prompt scores 230 for $0. SDPO + prompt scores 260 for $1.04 and 25 minutes of GPU time. The composed edit also scores 260 but costs $128.87 and 11 hours. Every other arm sits under the line.',
-    nh:'<b>TL;DR:</b> The RULES prompt reaches 70% for $0, fine-tune + prompt 90% for $0.33, and SDPO + prompt 100% for $1.04. The cheap judge scores fine-tune + prompt at only 40%, so treat that point with caution. Six other arms also reach 100%, and each costs more. The base model scores 0%.',
-    qr:'<b>TL;DR:</b> The RULES prompt reaches 70% for $0, the fine-tune 90% for $0.33, and the composed edit 100% for $128.87. <b>Caveat:</b> on the power check, the composed edit drops to 75% (30/40), which matches SDPO + prompt.',
-    sa:'<b>TL;DR:</b> The RULES prompt reaches 90% for $0 and SDPO + prompt reaches 100% for $1.04. The base model already scores 70%, so this criterion has the least headroom.',
+    index:'<b>TL;DR:</b> With the RULES prompt, hosted Claude models score 280–300 at about $0.007–$0.049 per query. The best 8B arm, SDPO + prompt, scores 260 at about $0.004 per query and $1.04 to build. Sonnet 4.6 with the prompt scores 280 for about $0.007 per query, so the 8B cost advantage over it is small.',
+    nh:'<b>TL;DR:</b> On the 8B, SDPO + prompt reaches 100% at about $0.004 per query, which matches Opus 5.5 with the prompt. The other hosted models reach 80–90% with the prompt. With no prompt and no levers, every model scores 0%.',
+    qr:'<b>TL;DR:</b> Every hosted model reaches 100% with the prompt and 80–90% without it. On the 8B, the composed edit reaches 100% on this panel. <b>Caveat:</b> on the power check, it drops to 75% (30/40), which matches SDPO + prompt.',
+    sa:'<b>TL;DR:</b> Every hosted model reaches 100% with the prompt. On the 8B, SDPO + prompt also reaches 100% at about $0.004 per query. With no prompt and no levers, the models score 60–80%.',
     big:'<b>TL;DR:</b> With 108 outputs per arm, SDPO + prompt scores 275 and the composed edit scores 255. The gap comes from need-to-haves: 40/40 versus 32/40 (z = 2.98). This panel covers four arms.'
   },
-  read:'<b>Read the chart:</b> The blue line connects the arms with the best score for their build cost. An arm under the line is beaten by an arm that costs the same or less. Hover over a square for its data. The dashed line marks the pooled score of 8 frontier models on the same judge.',
+  read:'<b>Read the chart:</b> The blue line connects the entries with the best score for their cost. An entry under the line is beaten by one that costs the same or less. Squares are 8B arms and circles are hosted models. Use the toggle to switch between cost per query, build cost, and build time. Hover over a point for its data. The dashed line marks the pooled score of 8 frontier models in their Project Inti conversations.',
   note:'<b>Status:</b> All 22 arms are complete, with zero lost verdicts on the strict judge. Two further editor runs ended early when the GPU pod was shut down, and they produced no results. Hosted Claude models with the same prompt score 280–300 on this panel, which is above every 8B arm; see <a href="#leaderboards">All Leaderboards</a>. For limits and corrections, see <a href="#methodology">Methodology</a>.'
 },
 lb:{
@@ -290,7 +294,7 @@ lb:{
     p:'These are the published results for 8 frontier models, produced by the official Runner across 73 persona and goal pairs and 53 criteria. The conversations differ from the lever panels, so treat these numbers as a reference. The last row is the strict judge on a sample of the same conversations.',
     pooled:'Pooled, strict judge re-run'},
   fm:{h:'Frontier models on the matched panel',
-    p:'Four hosted Claude models answer the same 30 openings as the lever arms, with and without the RULES prompt, and the same judges score them. With the prompt, all four score 280–300, which is above every 8B arm (best: 260). Without it, they score 140–170 and 0% on need-to-haves, like the 8B base model. Their replies run to completion, while the 8B arms stop at 320 tokens. The two judges agree on 239 of 240 of these verdicts.'},
+    p:'Four hosted Claude models answer the same 30 openings as the lever arms, with and without the RULES prompt, and the same judges score them. With the prompt, all four score 280–300, which is above every 8B arm (best: 260). Without it, they score 140–170 and 0% on need-to-haves, like the 8B base model. Their replies run to completion, while the 8B arms stop at 320 tokens. Cost per query is measured tokens times list price. The two judges agree on 239 of 240 of these verdicts.'},
   agree:{h:'Judge agreement',
     p:'Both judges score the same 1,092 outputs and agree on 95.4% of them. When they disagree, the cheap judge is usually the one that fails the output. 26 of those 32 cases are need-to-haves verdicts.',
     t1:'Same verdict, 1,042 of 1,092 pairs', t2:'Strict-only passes : cheap-only passes', t3:'Pass-rate correlation across 66 cells', t4:'Verdicts lost by the strict judge'}
@@ -362,7 +366,7 @@ next:{
 },
 meth:{
   h:'How the leaderboard ranks levers',
-  intro:'<p><b>TL;DR:</b> Each arm is the base model plus zero or more levers. The leaderboard scores every arm on three CareerBench criteria with one judge, sums the pass rates into an index, and plots that index against the one-time cost of building the arm.</p><p>This page documents how each number is produced, how to read each chart, and where the numbers are weak.</p>{{fig1}}<div class="figcap"><b>Fig. 1</b>&nbsp; Top 10 single models on the Lever Index. Strict judge, matched panel.</div>',
+  intro:'<p><b>TL;DR:</b> Each arm is the base model plus zero or more levers. The leaderboard scores every arm on three CareerBench criteria with one judge, sums the pass rates into an index, and plots that index against the one-time cost of building the arm.</p><p>This page documents how each number is produced, how to read each chart, and where the numbers are weak.</p>{{fig1}}<div class="figcap"><b>Fig. 1</b>&nbsp; Top 10 on the Lever Index, hosted models included. Strict judge, matched panel.</div>',
   flow:[['Opening','One user message from the panel.'],['Output','The arm writes one reply, up to 320 new tokens.'],['Applicability','The judge decides whether the criterion applies.'],['Verdict','The judge returns PASS or FAIL with a reason.'],['Pass rate','PASS divided by PASS + FAIL.'],['Index','The sum of three pass rates.']],
   secs:[
    {t:'Two panels and one reference',
@@ -374,11 +378,11 @@ meth:{
    {t:'The judges',
     b:'<ul><li><b>Strict judge:</b> <code>claude-opus-5-5</code> with the official rubric. Every ranking on this site uses it.</li><li><b>Cheap judge:</b> Claude Haiku with the same rubric and the same outputs. It cross-checks the strict judge.</li><li><b>Project Inti judges:</b> The published run uses the official Runner, the Batch API, and the judge that the benchmark configures per criterion.</li></ul><p>The two judges return the same verdict on 1,042 of 1,092 outputs (95.4%). The strict judge alone passes 32 outputs and the cheap judge alone passes 15. Of those 32, 26 are need-to-haves verdicts and 19 come from arms that include the fine-tune.</p><p>The strict judge also scores a sample of the Project Inti conversations. The pooled results land inside the published ranges: need-to-haves 7.1% (published 0–33%), quantify 46.6% (20–77%), and skill-align 21.3% (21–45%).</p>'},
    {t:'Cost and time',
-    b:'<p>Every arm runs the same 8B model on the same GPU, so per-query cost is nearly identical. The arms differ in build cost, which you pay once.</p><ul><li><b>GPU rate:</b> $2.50 per hour. This is an assumption, not a billed figure.</li><li><b>Weight edit:</b> $33.79 of API spend for the editor search (measured on one run) plus 3 h 40 min of GPU time ($9.17), for $42.96. Every edit uses this estimate.</li><li><b>Composed edit:</b> Three edits, $128.87 and 11 hours.</li><li><b>Fine-tune:</b> 8 minutes of GPU time, $0.33.</li><li><b>SDPO:</b> 25 minutes of GPU time, $1.04.</li><li><b>Prompt:</b> $0.</li><li><b>Per-query cost:</b> About $0.0040. The prompt adds about $0.0002. A frontier model costs about $0.057.</li></ul><div class="formula">points per dollar = (arm index &minus; base index) / build cost</div>'},
+    b:'<p>Every arm runs the same 8B model on the same GPU, so per-query cost is nearly identical. The arms differ in build cost, which you pay once.</p><ul><li><b>GPU rate:</b> $2.50 per hour. This is an assumption, not a billed figure.</li><li><b>Weight edit:</b> $33.79 of API spend for the editor search (measured on one run) plus 3 h 40 min of GPU time ($9.17), for $42.96. Every edit uses this estimate.</li><li><b>Composed edit:</b> Three edits, $128.87 and 11 hours.</li><li><b>Fine-tune:</b> 8 minutes of GPU time, $0.33.</li><li><b>SDPO:</b> 25 minutes of GPU time, $1.04.</li><li><b>Prompt:</b> $0.</li><li><b>Per-query cost, 8B arms:</b> About $0.0040. This is an estimate: one 320-token reply takes about 6 GPU-seconds with no batching, at the assumed GPU rate. The prompt adds about $0.0002.</li><li><b>Per-query cost, hosted models:</b> Measured tokens per reply times the list price on 2026-12-08, with thinking tokens counted as output. Sonnet 4.6 costs about $0.005 with no prompt and $0.007 with it. Opus 4.8 costs $0.015 and $0.021, Opus 5.5 costs $0.022 and $0.034, and Fable 5 costs $0.039 and $0.049.</li></ul><div class="formula">points per dollar = (arm index &minus; base index) / build cost</div>'},
    {t:'Reading the charts',
-    b:'<h4>Ranking list</h4><p>The <b>Top 15</b> table lists rank, score, build cost, and build time. A blue square next to a name marks an arm on the Pareto frontier.</p><h4>Pareto frontier</h4><p>The chart plots score against build cost or build time. The blue line connects the arms with the best score for their cost. An arm under the line is beaten by an arm that costs the same or less.</p><ul><li><b>Log axis:</b> A log scale has no zero, so $0 gets its own position left of the axis break.</li><li><b>Markers:</b> Gray squares are arms under the line. Hollow squares are rows with three routed models.</li><li><b>Dashed line:</b> The pooled strict-judge score of 8 frontier models, measured on different conversations.</li></ul><h4>Confidence intervals</h4><p>A pass rate from 10 conversations is coarse: one conversation moves it 10 points. The power check reports a Wilson 95% interval for each rate.</p>{{fig2}}<div class="figcap"><b>Fig. 3</b>&nbsp; Power check. Two intervals that do not overlap indicate a real difference.</div>'},
+    b:'<h4>Ranking list</h4><p>The <b>Top 15</b> table lists rank, score, cost per query, and build cost for 8B arms and hosted models together. A blue square next to a name marks an entry on the Pareto frontier.</p><h4>Pareto frontier</h4><p>The chart plots score against cost per query, build cost, or build time. The blue line connects the entries with the best score for their cost. An entry under the line is beaten by one that costs the same or less. Hosted models have no build cost, so they sit at $0 in the two build views.</p><ul><li><b>Toggle:</b> Switch the horizontal axis between cost per query, one-time build cost, and build time.</li><li><b>Log axis:</b> A log scale has no zero, so $0 gets its own position left of the axis break.</li><li><b>Markers:</b> Gray squares are 8B arms under the line, and gray circles are hosted models under the line. Hollow squares are rows with three routed models.</li><li><b>Dashed line:</b> The pooled strict-judge score of 8 frontier models, measured on different conversations.</li></ul><h4>Confidence intervals</h4><p>A pass rate from 10 conversations is coarse: one conversation moves it 10 points. The power check reports a Wilson 95% interval for each rate.</p>{{fig2}}<div class="figcap"><b>Fig. 3</b>&nbsp; Power check. Two intervals that do not overlap indicate a real difference.</div>'},
    {t:'Limits',
-    b:'<ul><li><b>Single-turn:</b> Each test is one opening and one reply. The benchmark is multi-turn.</li><li><b>Small n:</b> The matched panel has 10 openings per criterion. Ignore gaps under 30 points on a single criterion, and check the power check instead.</li><li><b>3 of 53 criteria:</b> The index covers three criteria from one family.</li><li><b>Generation limit:</b> Each output stops at 320 new tokens. 77% of base-model outputs end mid-sentence, versus 0–43% for the six other arms measured, so gains over the base model are upper bounds.</li><li><b>Edit reproducibility:</b> Two editor runs on identical inputs score 100% and 40% on need-to-haves.</li><li><b>Collateral criteria:</b> Hard and soft skills and the coaching question have thin n and no matched panel.</li><li><b>Cost estimates:</b> The GPU rate is assumed, and the edit cost comes from one measured run.</li><li><b>Hosted models score higher:</b> With the same prompt, four hosted Claude models score 280–300 on the matched panel. The case for the 8B levers is cost per query and self-hosting, not peak score.</li><li><b>Lost model artifacts:</b> The edited tensors and both adapters were on a GPU pod that no longer exists, so you cannot rerun these exact models. See <b>Runs cut short</b>.</li></ul>'},
+    b:'<ul><li><b>Single-turn:</b> Each test is one opening and one reply. The benchmark is multi-turn.</li><li><b>Small n:</b> The matched panel has 10 openings per criterion. Ignore gaps under 30 points on a single criterion, and check the power check instead.</li><li><b>3 of 53 criteria:</b> The index covers three criteria from one family.</li><li><b>Generation limit:</b> Each output stops at 320 new tokens. 77% of base-model outputs end mid-sentence, versus 0–43% for the six other arms measured, so gains over the base model are upper bounds.</li><li><b>Edit reproducibility:</b> Two editor runs on identical inputs score 100% and 40% on need-to-haves.</li><li><b>Collateral criteria:</b> Hard and soft skills and the coaching question have thin n and no matched panel.</li><li><b>Cost estimates:</b> The GPU rate is assumed, and the edit cost comes from one measured run.</li><li><b>Hosted models score higher:</b> With the same prompt, four hosted Claude models score 280–300 on the matched panel. The case for the 8B levers is self-hosting and cost per query, and the cost gap to the cheapest hosted model is small: about $0.004 against about $0.007 for Sonnet 4.6 with the prompt.</li><li><b>Lost model artifacts:</b> The edited tensors and both adapters were on a GPU pod that no longer exists, so you cannot rerun these exact models. See <b>Runs cut short</b>.</li></ul>'},
    {t:'Corrections',
     b:'<p>Earlier versions of these numbers contained errors. Every number on this site comes from the corrected verdict files.</p><div class="tw"><table class="dt"><thead><tr><th class="l">Error</th><th class="l">Status</th><th class="l">Effect and correction</th></tr></thead><tbody><tr><td class="l wrap"><b>Judge output limit of 300 tokens</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">Some calls ended before the verdict and were counted as FAIL: 13.3% of strict verdicts and 25.1% of cheap verdicts. The limit is now 1,500, and every panel is rerun.</td></tr><tr><td class="l wrap"><b>Same error in the 3-call judge</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">A lost call became a FAIL vote. The majority now counts only calls that return a verdict.</td></tr><tr><td class="l wrap"><b>Agreement figure from contaminated data</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">The published r = 0.96, and the later 96.5% over 882 pairs with "symmetric" errors, are superseded. Over all 1,092 pairs, agreement is 95.4% and the errors are asymmetric (32 versus 15).</td></tr><tr><td class="l wrap"><b>Second edit run mislabeled</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">It was described as using new Project Inti traces. It used the same inputs as the first run, so it measures run-to-run variance.</td></tr><tr><td class="l wrap"><b>RULES prompt described as missing two rules</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">An earlier version said the prompt had no rule for the coaching question and a weak rule for quantify. The prompt has one explicit rule for each of the five criteria.</td></tr><tr><td class="l wrap"><b>Empty denominators shown as 0%</b></td><td class="l"><span class="pilltag">Fixed here</span></td><td class="l wrap">This site shows n/a when nothing is applicable.</td></tr><tr><td class="l wrap"><b>Outputs stop at 320 tokens</b></td><td class="l"><span class="pilltag open">Open</span></td><td class="l wrap">The outputs need regeneration with a higher limit. See <b>Limits</b>.</td></tr><tr><td class="l wrap"><b>Failed calls shrink n silently</b></td><td class="l"><span class="pilltag open">Open</span></td><td class="l wrap">The pipeline does not report them. This site counts lost and not-applicable verdicts from the raw files.</td></tr></tbody></table></div><h4>Numbers that moved after the judge fix</h4><div class="tw"><table class="dt" style="max-width:760px"><thead><tr><th class="l">Measure</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td class="l">Frontier models, need-to-haves</td><td>0.5%</td><td><b>7.1%</b></td></tr><tr><td class="l">Frontier models, skill-align</td><td>4.3%</td><td><b>21.3%</b></td></tr><tr><td class="l">Frontier models, quantify</td><td>43.9%</td><td><b>46.6%</b></td></tr><tr><td class="l">Fine-tune, need-to-haves</td><td>20%</td><td><b>80%</b></td></tr><tr><td class="l">Fine-tune + prompt, need-to-haves</td><td>10%</td><td><b>90%</b></td></tr><tr><td class="l">SDPO + prompt, need-to-haves</td><td>70%</td><td><b>100%</b></td></tr><tr><td class="l">RULES prompt, need-to-haves</td><td>50%</td><td><b>70%</b></td></tr><tr><td class="l">Base model, skill-align</td><td>50%</td><td><b>70%</b></td></tr></tbody></table></div><h4>Retracted claims</h4><ul><li><b>"Only the weight edit moves need-to-haves":</b> Four levers move it, and SDPO + prompt reaches 100%.</li><li><b>"The strict judge is much harsher than the published run":</b> After the fix, its results land inside the published ranges.</li></ul>'},
    {t:'Runs cut short',
@@ -398,7 +402,6 @@ meth:{
     frontHead:'Frontier models in Project Inti conversations (multi-turn, no levers)',
     fmBase:'A hosted frontier model with no levers, on the same 30 openings as the arms. Its replies run to completion, while the 8B arms stop at 320 tokens.',
     fmPrompt:'A hosted frontier model with the 127-word RULES system prompt, on the same 30 openings as the arms. Its replies run to completion, while the 8B arms stop at 320 tokens.',
-    fmCost:'None. Pay per query.',
     frontDesc:'A hosted frontier model with no levers. The strict judge scores a sample of 25 of its multi-turn Project Inti conversations.',
     pubLab:'Published Inti',
     desc:{
@@ -442,7 +445,7 @@ const VIEWS=[
   {k:'big',lab:'Power check',set:'big',max:300,unit:'',col:'INDEX',ico:'<circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.5"/>'}
 ];
 const VIEW=k=>VIEWS.find(v=>v.k===k);
-let S={view:'index',mode:'cost',page:'overview',judge:'o',sort:'score',dir:-1};
+let S={view:'index',mode:'query',page:'overview',judge:'o',sort:'score',dir:-1};
 
 function score(a,view,j){
   const s=a[j||'o'];
@@ -453,9 +456,18 @@ function pool(view){return view==='big'?D.big:D.arms.filter(a=>a.kind!=='o');}
 function ranked(view,j){
   return pool(view).slice().sort((a,b)=>score(b,view,j)-score(a,view,j)||a.cost-b.cost||a.min-b.min||a.lev.length-b.lev.length||a.name.localeCompare(b.name));
 }
+const HOSTED=D.frontm.flatMap(f=>[
+  {k:'h_'+f.short+'_p',name:f.name+' + prompt',short:f.short,lev:['P'],kind:'h',cost:0,min:0,prompt:true,o:f.prompt,h:f.hprompt,q:f.qprompt},
+  {k:'h_'+f.short+'_b',name:f.name+', no prompt',short:f.short,lev:[],kind:'h',cost:0,min:0,prompt:false,o:f.base,h:f.hbase,q:f.qbase}]);
+const qOf=a=>a.kind==='h'?a.q:D.qBase+(a.prompt?D.qPrompt:0);
+const fQ=q=>'$'+q.toFixed(4);
+const xOf=(a,mode)=>mode==='query'?qOf(a):mode==='cost'?a.cost:a.min;
+function poolAll(view){return view==='big'?D.big:D.arms.filter(a=>a.kind!=='o').concat(HOSTED);}
+function rankedAll(view,j){
+  return poolAll(view).slice().sort((a,b)=>score(b,view,j)-score(a,view,j)||a.cost-b.cost||a.min-b.min||qOf(a)-qOf(b)||a.lev.length-b.lev.length||a.name.localeCompare(b.name));
+}
 function frontier(view,mode,j){
-  const x=a=>mode==='cost'?a.cost:a.min;
-  const p=pool(view).slice().sort((a,b)=>x(a)-x(b)||score(b,view,j)-score(a,view,j)||a.lev.length-b.lev.length);
+  const p=poolAll(view).slice().sort((a,b)=>xOf(a,mode)-xOf(b,mode)||score(b,view,j)-score(a,view,j)||qOf(a)-qOf(b)||a.lev.length-b.lev.length);
   const out=[];let best=-1;
   p.forEach(a=>{const s=score(a,view,j);if(s>best+1e-9){out.push(a);best=s;}});
   return out;
@@ -493,33 +505,40 @@ function initNav(){
 function renderOverview(){
   const V=VIEW(S.view), j='o';
   $('pills').innerHTML=VIEWS.map(v=>`<button data-k="${v.k}" class="${v.k===S.view?'on':''}"><svg width="18" height="18" viewBox="0 0 18 18">${v.ico}</svg>${v.lab}</button>`).join('');
-  const R=ranked(S.view,j), top=R[0], sTop=score(top,S.view,j);
+  const R=rankedAll(S.view,j), top=R[0], sTop=score(top,S.view,j);
   const ties=R.filter(a=>a!==top&&Math.abs(score(a,S.view,j)-sTop)<1e-9);
   const base=pool(S.view).find(a=>a.lev.length===0), sBase=score(base,S.view,j);
-  const wOnly=R.find(a=>!a.prompt&&a!==top)||R.find(a=>!a.prompt);
-  const free=R.find(a=>a.cost===0&&a!==top&&a!==wOnly)||R.find(a=>a.cost===0);
   const u=V.unit==='%'?'pct':'idx';
   const card=(lab,tip,a,sub)=>`<div class="pick"><div class="eyebrow">${lab}<span class="info" tabindex="0" data-tip="${esc(tip)}">i</span></div>`+
     `<div class="pickname">${glyph(a.lev,1)}<h2>${a.name}</h2></div><div class="picksub">${sub}</div></div>`;
-  const s1=ties.length? T.ov.subTie(fScore(sTop,S.view),u,ties.length,fCost(top.cost),ties[0].name,fCost(ties[0].cost))
-                      : T.ov.subLead(fScore(sTop,S.view),u,Math.round(sTop-score(R[1],S.view,j)));
-  const s2=T.ov.subWeights(fScore(score(wOnly,S.view,j),S.view),u,fCost(wOnly.cost),fTime(wOnly.min));
-  const sF=score(free,S.view,j);
-  const s3=free===base?T.ov.subBase(fScore(sF,S.view),u):T.ov.subFree(fScore(sF,S.view),u,Math.round(sF-sBase));
-  $('picks').innerHTML=card('Frontier',T.ov.info.frontier,top,s1)+card('Weights only',T.ov.info.weights,wOnly,s2)+card('No build cost',T.ov.info.free,free,s3);
+  const s1=top.kind==='h'?T.ov.subHosted(fScore(sTop,S.view),u,fQ(qOf(top)),ties.length)
+    :ties.length? T.ov.subTie(fScore(sTop,S.view),u,ties.length,fCost(top.cost),ties[0].name,fCost(ties[0].cost))
+    : T.ov.subLead(fScore(sTop,S.view),u,Math.round(sTop-score(R[1],S.view,j)));
+  let c2,c3;
+  if(S.view==='big'){
+    const wOnly=R.find(a=>!a.prompt&&a!==top)||R.find(a=>!a.prompt);
+    const free=R.find(a=>a.cost===0&&a!==top&&a!==wOnly)||R.find(a=>a.cost===0), sF=score(free,S.view,j);
+    c2=card('Weights only',T.ov.info.weights,wOnly,T.ov.subWeights(fScore(score(wOnly,S.view,j),S.view),u,fCost(wOnly.cost),fTime(wOnly.min)));
+    c3=card('No build cost',T.ov.info.free,free,free===base?T.ov.subBase(fScore(sF,S.view),u):T.ov.subFree(fScore(sF,S.view),u,Math.round(sF-sBase)));
+  }else{
+    const A8=ranked(S.view,j), self=A8[0], free=A8.find(a=>a.cost===0&&a!==self)||A8.find(a=>a.cost===0), sF=score(free,S.view,j);
+    c2=card('Self-hosted',T.ov.info.self,self,T.ov.subSelf(fScore(score(self,S.view,j),S.view),u,fCost(self.cost),fQ(qOf(self))));
+    c3=card('No build cost',T.ov.info.free,free,free===base?T.ov.subBase(fScore(sF,S.view),u):T.ov.subFree(fScore(sF,S.view),u,Math.round(sF-sBase)));
+  }
+  $('picks').innerHTML=card('Frontier',T.ov.info.frontier,top,s1)+c2+c3;
   $('chartTitle').textContent='Pareto Frontier: '+V.lab;
   $('chartLegend').innerHTML=`<span><i class="sw" style="background:var(--blue)"></i>Best score for the cost</span>`+
-    `<span><i class="sw" style="background:var(--dom)"></i>Other arms</span>`+
-    (S.view==='big'?'':`<span><i class="sw" style="border:1.5px solid var(--domline);background:#fff"></i>Three routed models</span>`)+
+    `<span><i class="sw" style="background:var(--dom)"></i>8B arms</span>`+
+    (S.view==='big'?'':`<span><i class="sw" style="background:var(--dom);border-radius:50%"></i>Hosted models</span><span><i class="sw" style="border:1.5px solid var(--domline);background:#fff"></i>Three routed models</span>`)+
     `<span><svg width="20" height="8"><line x1="0" y1="4" x2="20" y2="4" stroke="#8c867e" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Frontier models</span>`;
-  $('modeSeg').innerHTML=['cost','time'].map(m=>`<button data-m="${m}" class="${S.mode===m?'on':''}">${m==='cost'?'Cost':'Time'}</button>`).join('');
-  $('axCap').textContent=S.mode==='cost'?T.ov.axisCost:T.ov.axisTime;
+  $('modeSeg').innerHTML=[['query','Cost per query'],['cost','Build cost'],['time','Build time']].map(m=>`<button data-m="${m[0]}" class="${S.mode===m[0]?'on':''}">${m[1]}</button>`).join('');
+  $('axCap').textContent=S.mode==='query'?T.ov.axisQuery:S.mode==='cost'?T.ov.axisCost:T.ov.axisTime;
   drawPareto();
   // top table
   const F=new Set(frontier(S.view,S.mode,j).map(a=>a.k));
-  const rows=R.slice(0,15).map((a,i)=>`<tr><td class="nm"><div class="nmrow"><span class="rk r${i+1}">${i+1}</span>${glyph(a.lev)}<span class="t">${a.name}${F.has(a.k)?'<i class="dot" title="Best score for the cost"></i>':''}</span></div></td>`+
-    `<td>${fScore(score(a,S.view,j),S.view)}</td><td>${fCost(a.cost)}</td><td>${fTime(a.min)}</td></tr>`).join('');
-  $('top15').innerHTML=`<thead><tr><th>Top ${Math.min(15,R.length)}</th><th>${V.col}</th><th>Build $</th><th>Build time</th></tr></thead><tbody>${rows}</tbody>`;
+  const rows=R.slice(0,15).map((a,i)=>`<tr><td class="nm"><div class="nmrow"><span class="rk r${i+1}">${i+1}</span>${glyph(a.lev)}<span class="t">${a.name}${a.kind==='h'?'<span class="tag">hosted</span>':''}${F.has(a.k)?'<i class="dot" title="Best score for the cost"></i>':''}</span></div></td>`+
+    `<td>${fScore(score(a,S.view,j),S.view)}</td><td>${fQ(qOf(a))}</td><td>${fCost(a.cost)}</td></tr>`).join('');
+  $('top15').innerHTML=`<thead><tr><th>Top ${Math.min(15,R.length)}</th><th>${V.col}</th><th>$ / query</th><th>Build $</th></tr></thead><tbody>${rows}</tbody>`;
   $('viewAll').textContent='View all leaderboards';
   $('ovFind').innerHTML=T.ov.find[S.view];
   $('ovRead').innerHTML=T.ov.read;
@@ -530,12 +549,12 @@ function renderOverview(){
 function drawPareto(){
   const V=VIEW(S.view), j='o', mode=S.mode;
   const W=780,H=540,L=54,Rm=18,Tm=30,B=44;
-  const X1=W-Rm-10, XZ=L+30, X0=L+92, YB=H-B, YT=Tm;
-  const lo=mode==='cost'?0.1:1, hi=mode==='cost'?300:1000;
-  const xv=a=>mode==='cost'?a.cost:a.min;
+  const X1=W-Rm-10, XZ=L+30, X0=mode==='query'?L+26:L+92, YB=H-B, YT=Tm;
+  const lo=mode==='query'?0.003:mode==='cost'?0.1:1, hi=mode==='query'?0.07:mode==='cost'?300:1000;
+  const xv=a=>xOf(a,mode);
   const x=v=>v<=0?XZ:X0+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(X1-X0);
   const ymax=V.max*1.09, y=v=>YB-(v/ymax)*(YB-YT);
-  const ticks=mode==='cost'?[[0,'$0'],[0.1,'$0.10'],[1,'$1'],[10,'$10'],[100,'$100']]:[[0,'0'],[1,'1 min'],[10,'10 min'],[60,'1 h'],[600,'10 h']];
+  const ticks=mode==='query'?[[0.005,'$0.005'],[0.01,'$0.01'],[0.02,'$0.02'],[0.05,'$0.05']]:mode==='cost'?[[0,'$0'],[0.1,'$0.10'],[1,'$1'],[10,'$10'],[100,'$100']]:[[0,'0'],[1,'1 min'],[10,'10 min'],[60,'1 h'],[600,'10 h']];
   const ystep=V.max===300?50:20;
   let g='';
   for(let v=0;v<=V.max;v+=ystep){
@@ -545,14 +564,14 @@ function drawPareto(){
   g+=`<line x1="${L}" x2="${W-Rm}" y1="${YB}" y2="${YB}" stroke="#bdb7ae" stroke-width="1"/><line x1="${L}" x2="${L}" y1="${YT-8}" y2="${YB}" stroke="#ebe6de"/>`;
   // axis break between the zero gutter and the log scale
   const xb=(XZ+X0)/2+6;
-  g+=`<rect x="${xb-5}" y="${YB-5}" width="10" height="10" fill="#fff"/><path d="M${xb-6} ${YB+5}l4-10M${xb+2} ${YB+5}l4-10" stroke="#8a857d" stroke-width="1.2" fill="none"/>`;
+  if(mode!=='query') g+=`<rect x="${xb-5}" y="${YB-5}" width="10" height="10" fill="#fff"/><path d="M${xb-6} ${YB+5}l4-10M${xb+2} ${YB+5}l4-10" stroke="#8a857d" stroke-width="1.2" fill="none"/>`;
   ticks.forEach(([v,l])=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${YB}" y2="${YB+5}" stroke="#bdb7ae"/><text x="${x(v)}" y="${YB+24}" text-anchor="middle" font-family="var(--mono)" font-size="12.5" fill="#55514b">${l}</text>`;});
   // reference: frontier models, same judge (pooled)
   const refv=(S.view==='index'||S.view==='big')?CR.reduce((t,c)=>t+rate(D.rj[c]),0):rate(D.rj[S.view]);
   g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(refv)}" y2="${y(refv)}" stroke="#8c867e" stroke-width="1.3" stroke-dasharray="5 4"/>`;
   const refLab=T.ov.ref(V.unit==='%'?refv.toFixed(1)+'%':refv.toFixed(0)), refW=refLab.length*6.65+12;
   // points
-  const all=(S.view==='big'?D.big:D.arms).map(a=>({a,px:x(xv(a)),py:y(score(a,S.view,j)),s:score(a,S.view,j)}));
+  const all=(S.view==='big'?D.big:D.arms.concat(HOSTED)).map(a=>({a,px:x(xv(a)),py:y(score(a,S.view,j)),s:score(a,S.view,j)}));
   let refBox=null;
   for(const c of [[W-Rm-refW,y(refv)-21],[W-Rm-refW,y(refv)+5],[L+150,y(refv)-21],[L+150,y(refv)+5],[L+330,y(refv)-21],[L+330,y(refv)+5]]){
     const b={x:c[0],y:c[1],w:refW,h:17};
@@ -572,6 +591,7 @@ function drawPareto(){
   all.filter(p=>!FK.has(p.a.k)).forEach(p=>{
     dom+=p.a.kind==='o'
       ?`<rect x="${p.px-4.5}" y="${p.py-4.5}" width="9" height="9" rx="1.5" fill="#fff" stroke="#8c867e" stroke-width="1.5"/>`
+      :p.a.kind==='h'?`<circle cx="${p.px}" cy="${p.py}" r="5.5" fill="#d8d3cc" stroke="#fff" stroke-width="1"/>`
       :`<rect x="${p.px-5}" y="${p.py-5}" width="10" height="10" rx="1.5" fill="#d8d3cc" stroke="#fff" stroke-width="1"/>`;
   });
   // labels with simple collision avoidance
@@ -595,10 +615,10 @@ function drawPareto(){
     }
   };
   fp.forEach(p=>place(p,1));
-  const extra=S.view==='big'?['big_base','big_compose','big_compose_prompt']:S.view==='index'?['edit_compose','base','edit_nh_all']:['base'];
+  const extra=S.view==='big'?['big_base','big_compose','big_compose_prompt']:S.view==='index'?['sdpo_prompt','edit_compose','base']:['sdpo_prompt','base'];
   extra.forEach(k=>{const p=all.find(q=>q.a.k===k);if(p&&!FK.has(k))place(p,0);});
   fp.forEach(p=>{
-    const c=code(p.a.lev);
+    const c=p.a.kind==='h'?p.a.short:code(p.a.lev);
     fr+=`<rect x="${p.px-13}" y="${p.py-11}" width="26" height="22" rx="4" fill="#fff" stroke="#1a73e8" stroke-width="2"/>`+
         `<text x="${p.px}" y="${p.py+3.5}" text-anchor="middle" font-family="var(--mono)" font-weight="500" font-size="${c.length>2?8:10}" fill="#1f1d1a">${c}</text>`;
   });
@@ -618,6 +638,7 @@ function drawPareto(){
     const q=groups[+el.dataset.g];
     tip.innerHTML=q.items.sort((a,b)=>b.s-a.s).map(p=>`<b>${p.a.name}${p.a.kind==='o'?' (3 models)':''}</b>`+
       `<div class="r"><span>${V.lab}</span><span>${fScore(p.s,S.view)}</span></div>`+
+      `<div class="r"><span>Cost per query</span><span>${fQ(qOf(p.a))}</span></div>`+
       `<div class="r"><span>Build cost</span><span>${fCost(p.a.cost)}</span></div>`+
       `<div class="r"><span>Build time</span><span>${fTime(p.a.min)}</span></div>`).join('<div class="sep"></div>');
     tip.style.display='block';
@@ -681,7 +702,7 @@ function renderLB(){
   const fr=D.inti.map(m=>`<tr><td class="l">${m[0]}</td><td><b>${m[1][0].toFixed(1)}%</b> <small>${m[1][1]}/${m[1][2]}</small></td>`+['nh','qr','sa','hs','cq'].map(c=>`<td>${m[2][c][0].toFixed(1)}% <small>n=${m[2][c][1]}</small></td>`).join('')+`</tr>`).join('')+
     `<tr><td class="l"><b>${T.lb.front.pooled}</b></td><td>–</td>`+['nh','qr','sa','hs','cq'].map(c=>`<td><b>${rate(D.rj[c]).toFixed(1)}%</b> <small>${D.rj[c][0]}/${D.rj[c][1]}</small></td>`).join('')+`</tr>`;
   const fmc=o=>CR.map(c=>`<td>${Math.round(rate(o[c]))}%</td>`).join('')+`<td><b>${Math.round(CR.reduce((t,c)=>t+rate(o[c]),0))}</b></td>`;
-  const fmRows=D.frontm.map(f=>`<tr><td class="l">${f.name}</td>${fmc(j==='o'?f.base:f.hbase)}${fmc(j==='o'?f.prompt:f.hprompt)}</tr>`).join('');
+  const fmRows=D.frontm.map(f=>`<tr><td class="l">${f.name}</td>${fmc(j==='o'?f.base:f.hbase)}<td>${fQ(f.qbase)}</td>${fmc(j==='o'?f.prompt:f.hprompt)}<td>${fQ(f.qprompt)}</td></tr>`).join('');
   const A=D.agree;
   const agRows=A.panels.map(p=>`<tr><td class="l">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td><b>${(100*p[2]/p[1]).toFixed(1)}%</b></td></tr>`).join('')+
     `<tr><td class="l"><b>All</b></td><td>${A.n.toLocaleString()}</td><td>${A.agree.toLocaleString()}</td><td><b>${(100*A.agree/A.n).toFixed(1)}%</b></td></tr>`;
@@ -702,7 +723,7 @@ function renderLB(){
     `<div class="card sec" id="lb-front"><h3>${T.lb.front.h}</h3>${note(T.lb.front.p)}`+
       `<div class="tw"><table class="dt"><thead><tr><th class="l">Model</th><th>All 53 criteria</th><th>NH</th><th>QR</th><th>SA</th><th>Hard-soft</th><th>Coaching</th></tr></thead><tbody>${fr}</tbody></table></div></div>`+
     `<div class="card sec" id="lb-fm"><h3>${T.lb.fm.h}</h3>${note(T.lb.fm.p)}`+
-      `<div class="tw"><table class="dt"><thead><tr><th class="l">Model</th><th>NH</th><th>QR</th><th>SA</th><th>Index, no prompt</th><th>NH</th><th>QR</th><th>SA</th><th>Index, + prompt</th></tr></thead><tbody>${fmRows}</tbody></table></div></div>`+
+      `<div class="tw"><table class="dt"><thead><tr><th class="l">Model</th><th>NH</th><th>QR</th><th>SA</th><th>Index, no prompt</th><th>$ per query</th><th>NH</th><th>QR</th><th>SA</th><th>Index, + prompt</th><th>$ per query</th></tr></thead><tbody>${fmRows}</tbody></table></div></div>`+
     `<div class="card sec" id="lb-agree"><h3>${T.lb.agree.h}</h3>${note(T.lb.agree.p)}`+
       `<div class="tiles"><div class="tile"><div class="v">${(100*A.agree/A.n).toFixed(1)}%</div><div class="k">${T.lb.agree.t1}</div></div><div class="tile"><div class="v">${A.strictOnly} : ${A.cheapOnly}</div><div class="k">${T.lb.agree.t2}</div></div>`+
       `<div class="tile"><div class="v">${A.r.toFixed(2)}</div><div class="k">${T.lb.agree.t3}</div></div><div class="tile"><div class="v">0</div><div class="k">${T.lb.agree.t4}</div></div></div>`+
@@ -734,11 +755,11 @@ function renderNext(){
     `<div class="card sec">${tagH}<h3>${N.hypH}</h3>`+(lean?hyT:`${nt(N.hypP)}${hy}<div class="hyp"><div class="no"></div><div><h4>${N.orderH}</h4>${N.order}</div></div>`)+`</div>`;
 }
 function topFig(){
-  const R=ranked('index','o').slice(0,10), W=760, rowH=30, L=250, H=R.length*rowH+8;
+  const R=rankedAll('index','o').slice(0,10), W=760, rowH=30, L=270, H=R.length*rowH+8;
   const x=v=>L+v/300*(W-L-50);
   let s='';
   R.forEach((a,i)=>{const v=score(a,'index','o'), yy=i*rowH+6;
-    s+=`<text x="0" y="${yy+13}" font-family="var(--mono)" font-size="11.5" fill="#8a857d">${String(i+1).padStart(2,'0')}</text><text x="26" y="${yy+13}" font-family="var(--sans)" font-size="13" fill="#1f1d1a">${a.name}</text>`+
+    s+=`<text x="0" y="${yy+13}" font-family="var(--mono)" font-size="11.5" fill="#8a857d">${String(i+1).padStart(2,'0')}</text><text x="26" y="${yy+13}" font-family="var(--sans)" font-size="13" fill="#1f1d1a">${a.name}${a.kind==='h'?' (hosted)':''}</text>`+
        `<path d="M${L} ${yy+3}h${x(v)-L-4}a4 4 0 014 4v4a4 4 0 01-4 4h${-(x(v)-L-4)}z" fill="#1a73e8"><title>${a.name}: ${Math.round(v)}</title></path>`+
        `<text x="${x(v)+8}" y="${yy+14}" font-family="var(--mono)" font-size="12" fill="#1f1d1a">${Math.round(v)}</text>`;});
   return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;min-width:560px;max-width:${W}px;height:auto" role="img" aria-label="Top 10 single models on the Lever Index">${s}</svg>`;
@@ -760,11 +781,7 @@ const DESCKEY={big_base:'base',big_compose:'edit_compose',big_compose_prompt:'co
 function drawStack(host,st){
   const view=st.panel, j='o';
   const sum=o=>CR.reduce((t,c)=>t+(rate(o[c])||0),0);
-  let rows=ranked(view,j).map((a,i)=>({t:'arm',a,rank:i+1,o:a[j],idx:score(a,view,j)}));
-  if(view==='index'){
-    D.frontm.forEach(f=>{rows.push({t:'fm',f,p:true,o:f.prompt,idx:sum(f.prompt)});rows.push({t:'fm',f,p:false,o:f.base,idx:sum(f.base)});});
-    rows=rows.map((r,i)=>[r,i]).sort((p,q)=>q[0].idx-p[0].idx||p[1]-q[1]).map(p=>p[0]);
-  }
+  const rows=rankedAll(view,j).map((a,i)=>({t:a.kind==='h'?'fm':'arm',a,rank:i+1,o:a[j],idx:score(a,view,j)}));
   if(view==='index') D.arms.filter(a=>a.kind==='o').forEach((a,i)=>rows.push({t:'arm',a,rank:null,o:a[j],idx:score(a,view,j),sep:i===0}));
   rows.push({t:'head',label:T.stack.frontHead});
   D.front.slice().sort((p,q)=>sum(q.o)-sum(p.o)).forEach(f=>rows.push({t:'front',f,o:f.o,idx:sum(f.o)}));
@@ -782,10 +799,10 @@ function drawStack(host,st){
       return;
     }
     const un=r.t==='arm'&&r.rank===null, ink=un?'#8a857d':'#1f1d1a';
-    const name=r.t==='arm'?r.a.name+(un?' (3 models)':''):r.t==='fm'?r.f.name+(r.p?' + prompt':', no prompt'):r.f.name;
+    const name=r.t==='front'?r.f.name:r.a.name+(un?' (3 models)':'');
     if(r.sep) s+=`<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="#d8d3cc"/>`;
     s+=`<rect class="rowbg" data-i="${i}" x="0" y="${yy+1}" width="${W}" height="${rowH-2}" rx="5" fill="#f5f1eb" opacity="0"/>`+
-       `<text x="2" y="${cy+4}" font-family="var(--mono)" font-size="11.5" fill="#8a857d">${r.t==='arm'&&!un?String(r.rank).padStart(2,'0'):'–'}</text>`+
+       `<text x="2" y="${cy+4}" font-family="var(--mono)" font-size="11.5" fill="#8a857d">${r.t!=='front'&&!un?String(r.rank).padStart(2,'0'):'–'}</text>`+
        `<text x="30" y="${cy+4.5}" font-family="var(--sans)" font-size="13" fill="${ink}">${name}</text>`+
        (r.t==='arm'&&!un?`<text x="${LX-12}" y="${cy+4}" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="#8a857d">${code(r.a.lev)}</text>`:
         r.t==='fm'?`<text x="${LX-12}" y="${cy+4}" text-anchor="end" font-family="var(--mono)" font-size="9.5" letter-spacing=".06em" fill="#8a857d">HOSTED</text>`:'');
@@ -814,10 +831,10 @@ function drawStack(host,st){
     if(r.t==='arm'){
       const d=T.stack.desc[DESCKEY[r.a.k]||r.a.k]||'';
       tip.innerHTML=`<b>${r.a.name}${r.rank===null?' (3 models)':''}</b><p>${d}</p><div class="sep"></div>${counts}`+
-        `<div class="sep"></div><div class="r"><span>Index</span><span>${Math.round(r.idx)}</span></div><div class="r"><span>Build cost</span><span>${fCost(r.a.cost)}</span></div>`;
+        `<div class="sep"></div><div class="r"><span>Index</span><span>${Math.round(r.idx)}</span></div><div class="r"><span>Cost per query</span><span>${fQ(qOf(r.a))}</span></div><div class="r"><span>Build cost</span><span>${fCost(r.a.cost)}</span></div>`;
     }else if(r.t==='fm'){
-      tip.innerHTML=`<b>${r.f.name}${r.p?' + prompt':', no prompt'}</b><p>${r.p?T.stack.fmPrompt:T.stack.fmBase}</p><div class="sep"></div>${counts}`+
-        `<div class="sep"></div><div class="r"><span>Index</span><span>${Math.round(r.idx)}</span></div><div class="r"><span>Build cost</span><span>${T.stack.fmCost}</span></div>`;
+      tip.innerHTML=`<b>${r.a.name}</b><p>${r.a.prompt?T.stack.fmPrompt:T.stack.fmBase}</p><div class="sep"></div>${counts}`+
+        `<div class="sep"></div><div class="r"><span>Index</span><span>${Math.round(r.idx)}</span></div><div class="r"><span>Cost per query</span><span>${fQ(qOf(r.a))}</span></div>`;
     }else{
       tip.innerHTML=`<b>${r.f.name}</b><p>${T.stack.frontDesc}</p><div class="sep"></div>${counts}<div class="sep"></div><div class="r"><span>Index</span><span>${Math.round(r.idx)}</span></div>`+
         `<div class="r"><span>${T.stack.pubLab}</span><span>${CR.map(c=>Math.round(r.f.pub[c][0])+'%').join(' / ')}</span></div>`;
