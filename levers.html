@@ -172,8 +172,11 @@ table{border-collapse:collapse;width:100%}
 .toc a:hover{background:var(--pillhov);color:var(--ink)}
 footer{max-width:1480px;margin:0 auto;padding:0 20px 44px;font-family:var(--mono);font-size:11.5px;color:var(--ink3);display:flex;gap:8px 24px;flex-wrap:wrap}
 
-@media (max-width:1180px){
+@media (max-width:1400px){
   .ovgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .ovgrid .top15{max-width:760px}
+}
+@media (max-width:1180px){
   .two{grid-template-columns:minmax(0,1fr);gap:28px}
   .card{padding:28px 26px}
   .pickname h2{font-size:29px}
@@ -536,9 +539,9 @@ function renderOverview(){
   drawPareto();
   // top table
   const F=new Set(frontier(S.view,S.mode,j).map(a=>a.k));
-  const rows=R.slice(0,15).map((a,i)=>`<tr><td class="nm"><div class="nmrow"><span class="rk r${i+1}">${i+1}</span>${glyph(a.lev)}<span class="t">${a.name}${a.kind==='h'?'<span class="tag">hosted</span>':''}${F.has(a.k)?'<i class="dot" title="Best score for the cost"></i>':''}</span></div></td>`+
+  const rows=R.slice(0,15).map((a,i)=>`<tr><td class="nm"><div class="nmrow"><span class="rk r${i+1}">${i+1}</span>${glyph(a.lev)}<span class="t">${a.name}${a.kind==='h'?' <span class="tag" style="margin-left:2px">hosted</span>':''}${F.has(a.k)?'<i class="dot" title="Best score for the cost"></i>':''}</span></div></td>`+
     `<td>${fScore(score(a,S.view,j),S.view)}</td><td>${fQ(qOf(a))}</td><td>${fCost(a.cost)}</td></tr>`).join('');
-  $('top15').innerHTML=`<thead><tr><th>Top ${Math.min(15,R.length)}</th><th>${V.col}</th><th>$ / query</th><th>Build $</th></tr></thead><tbody>${rows}</tbody>`;
+  $('top15').innerHTML=`<thead><tr><th>Top ${Math.min(15,R.length)}</th><th>${V.col}</th><th>$/query</th><th>Build $</th></tr></thead><tbody>${rows}</tbody>`;
   $('viewAll').textContent='View all leaderboards';
   $('ovFind').innerHTML=T.ov.find[S.view];
   $('ovRead').innerHTML=T.ov.read;
