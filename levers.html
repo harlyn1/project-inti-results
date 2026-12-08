@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lever Leaderboard (Google style)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#faf8f5; --card:#ffffff; --line:#ebe6de; --line2:#f2eee8; --rule:#1f1d1a;
+  --ink:#1f1d1a; --ink2:#55514b; --ink3:#8a857d; --pill:#f0ebe3; --pillhov:#f5f1eb;
+  --blue:#1a73e8; --bluebg:#e8f0fd; --dom:#d8d3cc; --domline:#8c867e;
+  --gold:#f2c94c; --silver:#cfc9c0; --bronze:#c98a55;
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+code{font-family:var(--mono);font-size:.88em;background:#f4f0ea;border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1480px;margin:0 auto;padding:0 20px;height:66px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;flex:1 1 0;min-width:0;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:-.02em;white-space:nowrap}
+.brand span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{display:flex;gap:4px;flex:none}
+.nav button{border:0;background:none;padding:9px 18px;border-radius:9px;font-size:15.5px;font-weight:500;white-space:nowrap}
+.nav button:hover{background:var(--pillhov)}
+.nav button.on{background:var(--pill)}
+.topr{flex:1 1 0;display:flex;justify-content:flex-end;min-width:0}
+.stylebadge{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+main{max-width:1480px;margin:0 auto;padding:0 20px 80px;min-width:0}
+.page{display:none}
+.page.on{display:block}
+
+/* ---------- index pills ---------- */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:44px 0 14px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{border:0;background:none;display:flex;align-items:center;gap:10px;padding:13px 24px;border-radius:11px;font-size:18px;color:var(--ink2);white-space:nowrap}
+.pills button svg{flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pills button:hover{background:var(--pillhov)}
+.pills button.on{background:var(--pill);color:var(--ink);font-weight:500}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px 44px;min-width:0}
+.card + .card{margin-top:22px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick{padding:0 26px;border-left:1px solid var(--line);min-width:0}
+.pick:first-child{padding-left:0;border-left:0}
+.eyebrow{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.info{position:relative;display:inline-flex;width:15px;height:15px;border:1px solid var(--ink3);border-radius:50%;font:500 10px/13px var(--sans);color:var(--ink3);justify-content:center;letter-spacing:0;text-transform:none;cursor:help;flex:none}
+.info:hover::after,.info:focus::after{content:attr(data-tip);position:absolute;left:-6px;top:22px;z-index:30;width:270px;background:var(--ink);color:#fff;border-radius:9px;padding:10px 12px;font:400 12.5px/1.45 var(--sans);letter-spacing:0;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pickname{display:flex;align-items:center;gap:14px;margin:12px 0 8px;min-width:0}
+.pickname h2{font-family:var(--serif);font-weight:400;font-size:36px;letter-spacing:-.025em;line-height:1.12;margin:0;min-width:0}
+.picksub{color:var(--ink2);font-size:16px}
+
+/* lever glyph */
+.lv{display:inline-flex;gap:2px;flex:none;vertical-align:middle}
+.lv i{font:500 8.5px/14px var(--mono);font-style:normal;width:15px;height:15px;text-align:center;border:1px solid var(--line);border-radius:3.5px;color:#c9c4bc}
+.lv i.e{width:21px}
+.lv i.y{background:var(--ink);border-color:var(--ink);color:#fff}
+.lv.big i{width:22px;height:22px;font-size:11.5px;line-height:21px;border-radius:5px}
+.lv.big i.e{width:30px}
+
+/* ---------- pareto + top table ---------- */
+.ovgrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.86fr);gap:60px;margin-top:44px;align-items:start}
+.charthead{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;border-bottom:1.5px solid var(--rule);padding-bottom:12px}
+.charthead h3{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.02em;margin:0;flex:1 1 auto;white-space:nowrap}
+.legend{margin-top:14px;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;padding:4px;background:var(--card);flex:none}
+.seg button{border:0;background:none;padding:6px 16px;border-radius:8px;font-size:14.5px;font-weight:500}
+.seg button.on{background:var(--pill)}
+.chartwrap{position:relative;margin-top:8px;overflow-x:auto;overflow-y:hidden}
+.chartwrap svg{display:block;width:100%;min-width:640px;height:auto}
+.axcap{font-family:var(--mono);font-size:13px;color:var(--ink2);text-align:center;margin-top:2px}
+.tip{position:absolute;z-index:10;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;min-width:190px;max-width:290px;box-shadow:0 8px 28px rgba(0,0,0,.2);display:none}
+.tip b{font-weight:600;display:block}
+.tip .r{display:flex;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11.5px;color:#d9d5cf}
+.tip .sep{height:1px;background:#4a4640;margin:7px 0}
+.read{color:var(--ink2);font-size:14px;margin:18px 0 0;max-width:78ch}
+.read b{color:var(--ink);font-weight:600}
+
+table{border-collapse:collapse;width:100%}
+.top15 th{font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:0 0 12px 10px;border-bottom:1.5px solid var(--rule);white-space:nowrap}
+.top15 th:first-child{text-align:left;padding-left:0}
+.top15 td{padding:7px 0 7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
+.top15 td.nm{text-align:left;padding-left:0;white-space:normal}
+.nmrow{display:flex;align-items:center;gap:10px;min-width:0}
+.nmrow .t{min-width:0;line-height:1.25}
+.rk{flex:none;width:24px;height:24px;border-radius:6px;font:500 13px/24px var(--mono);text-align:center}
+.rk.r1{background:var(--gold)} .rk.r2{background:var(--silver)} .rk.r3{background:var(--bronze);color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--blue);margin-left:8px;vertical-align:1px}
+.biglink{display:block;width:100%;margin-top:22px;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:19px;font-weight:500;text-align:center}
+.biglink:hover{background:var(--pillhov)}
+.notice{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 22px;font-size:14px;color:var(--ink2)}
+.notice b{color:var(--ink)}
+
+/* ---------- content pages ---------- */
+.pagehead{padding:54px 0 26px;max-width:880px}
+.pagehead .kick{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.pagehead h1{font-family:var(--serif);font-weight:400;font-size:50px;letter-spacing:-.03em;line-height:1.06;margin:10px 0 14px}
+.pagehead p{font-size:17.5px;color:var(--ink2);margin:0 0 10px}
+.prose{max-width:820px}
+.prose p,.prose li{font-size:15.5px;color:var(--ink2)}
+.prose b,.prose strong{color:var(--ink);font-weight:600}
+.prose ul,.prose ol{padding-left:20px;margin:10px 0}
+.prose li{margin:5px 0}
+.sec h3{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.02em;margin:0 0 16px;display:flex;align-items:baseline;gap:14px}
+.sec h3 .no{font-family:var(--mono);font-size:13px;color:var(--ink3);letter-spacing:.06em}
+.sec h4{font-family:var(--sans);font-size:15.5px;font-weight:600;margin:24px 0 4px}
+.secnote{color:var(--ink2);font-size:14.5px;max-width:86ch;margin:-8px 0 20px}
+.secnote b{color:var(--ink);font-weight:600}
+.tw{overflow-x:auto;min-width:0}
+.dt th{font:400 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);text-align:right;padding:0 0 10px 14px;border-bottom:1.5px solid var(--rule);white-space:nowrap;vertical-align:bottom}
+.dt th.l,.dt td.l{text-align:left}
+.dt th:first-child,.dt td:first-child{padding-left:0}
+.dt th.srt{cursor:pointer;user-select:none}
+.dt th.srt:hover{color:var(--ink)}
+.dt th.srt.on{color:var(--ink);font-weight:500}
+.dt td{padding:8px 0 8px 14px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px;white-space:nowrap;vertical-align:middle}
+.dt td.wrap{white-space:normal;min-width:190px;max-width:520px;vertical-align:top;font-size:14px;color:var(--ink2)}
+.dt td.wrap b{color:var(--ink);font-weight:600}
+.dt td small,.top15 td small{color:var(--ink3);font-size:11.5px;font-family:var(--mono)}
+.dt tr.unr td{color:var(--ink3)}
+.tag{font:400 12px/1 var(--sans);color:var(--ink3);margin-left:8px;white-space:nowrap}
+.tgt{font-weight:600}
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px}
+.toolbar .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 22px}
+.tile{padding:0 22px;border-left:1px solid var(--line)}
+.tile:first-child{padding-left:0;border-left:0}
+.tile .v{font-family:var(--serif);font-size:38px;letter-spacing:-.02em;line-height:1.1}
+.tile .k{font-size:13px;color:var(--ink2);margin-top:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.figcap{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:10px}
+.figcap b{color:var(--ink);font-weight:500}
+.fig{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:#fdfcfa;margin:18px 0 6px;min-width:0;overflow-x:auto}
+.formula{font-family:var(--mono);font-size:14px;background:#f6f2ec;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.hyp{border-top:1px solid var(--line);padding:22px 0 4px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 10px}
+.hyp .no{font-family:var(--mono);font-size:13px;color:var(--ink3);padding-top:7px}
+.hyp h4{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.015em;margin:0 0 6px}
+.hyp p,.hyp li{color:var(--ink2);font-size:15px;max-width:80ch}
+.hyp p{margin:0 0 8px}
+.hyp ul{margin:0 0 8px;padding-left:20px}
+.hyp b{color:var(--ink);font-weight:600}
+.test{border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:10px 0 14px;font-size:14.5px;color:var(--ink2);max-width:80ch}
+.test b{color:var(--ink)}
+.pilltag{font:400 14px/1.3 var(--sans);color:var(--ink2);white-space:nowrap}
+.pilltag.open{color:var(--ink);font-weight:600}
+.sec .eyebrow{font-size:11.5px;margin-bottom:8px;color:var(--ink3)}
+.flow{display:flex;align-items:stretch;gap:0;min-width:760px}
+.flow div{flex:1 1 0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink2);position:relative;margin-right:22px}
+.flow div:last-child{margin-right:0}
+.flow div b{display:block;color:var(--ink);font-size:13px;margin-bottom:2px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:15px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.toc a{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;color:var(--ink2)}
+.toc a:hover{background:var(--pillhov);color:var(--ink)}
+footer{max-width:1480px;margin:0 auto;padding:0 20px 44px;font-family:var(--mono);font-size:11.5px;color:var(--ink3);display:flex;gap:8px 24px;flex-wrap:wrap}
+
+@media (max-width:1180px){
+  .ovgrid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .card{padding:28px 26px}
+  .pickname h2{font-size:29px}
+}
+@media (max-width:860px){
+  .topin{height:auto;flex-wrap:wrap;padding:10px 16px;gap:8px}
+  .brand{flex:1 1 auto}.topr{display:none}
+  .nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+  .nav button{padding:8px 12px;font-size:14.5px}
+  main{padding:0 16px 60px}
+  .pills{padding-top:22px}.pills button{font-size:16px;padding:10px 16px}
+  .card{padding:22px 16px;border-radius:16px}
+  .picks{grid-template-columns:minmax(0,1fr);gap:22px}
+  .pick{padding:22px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .pick:first-child{padding-top:0;border-top:0}
+  .pagehead h1{font-size:36px}.pagehead{padding-top:32px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+  .tile:nth-child(3){padding-left:0;border-left:0}
+  .charthead h3{white-space:normal;font-size:22px}
+  .hyp{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#overview">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="15" width="5" height="9" rx="1.2" fill="#1f1d1a"/><rect x="10.5" y="9" width="5" height="15" rx="1.2" fill="#1f1d1a"/><rect x="19" y="2" width="5" height="22" rx="1.2" fill="#1a73e8"/></svg>
+    <b>Lever Leaderboard</b>
+  </a>
+  <nav class="nav" id="nav"></nav>
+  <div class="topr"><span class="stylebadge" id="styleBadge"></span></div>
+</div></header>
+
+<main>
+  <section class="page" id="p-overview">
+    <div class="pills" id="pills"></div>
+    <div class="card">
+      <div class="picks" id="picks"></div>
+      <div class="ovgrid">
+        <div>
+          <div class="charthead">
+            <h3 id="chartTitle"></h3>
+            <div class="seg" id="modeSeg"></div>
+          </div>
+          <div class="legend" id="chartLegend"></div>
+          <div class="chartwrap" id="chartWrap"><div class="tip" id="tip"></div></div>
+          <div class="axcap" id="axCap"></div>
+          <p class="read" id="ovFind"></p>
+          <p class="read" id="ovRead"></p>
+        </div>
+        <div>
+          <div class="tw"><table class="top15" id="top15"></table></div>
+          <button class="biglink" id="viewAll"></button>
+        </div>
+      </div>
+    </div>
+    <div class="notice" id="ovNote"></div>
+  </section>
+
+  <section class="page" id="p-leaderboards"></section>
+  <section class="page" id="p-fit"></section>
+  <section class="page" id="p-next"></section>
+  <section class="page" id="p-methodology"></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const D={"arms":[{"k":"base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[0,10],"qr":[6,10],"sa":[7,10]}},{"k":"prompt","name":"RULES prompt","lev":["P"],"kind":"m","cost":0,"min":0,"prompt":true,"o":{"nh":[7,10],"qr":[7,10],"sa":[9,10]},"h":{"nh":[8,10],"qr":[7,10],"sa":[9,10]}},{"k":"sdpo","name":"SDPO","lev":["D"],"kind":"m","cost":1.04,"min":25,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[1,10],"sa":[9,10]}},{"k":"sft","name":"LoRA fine-tune","lev":["F"],"kind":"m","cost":0.33,"min":8,"prompt":false,"o":{"nh":[8,10],"qr":[9,10],"sa":[3,10]},"h":{"nh":[7,10],"qr":[9,10],"sa":[3,10]}},{"k":"sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[10,10],"qr":[6,10],"sa":[10,10]},"h":{"nh":[10,10],"qr":[6,10],"sa":[10,10]}},{"k":"sft_prompt","name":"Fine-tune + prompt","lev":["F","P"],"kind":"m","cost":0.33,"min":8,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[4,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo","name":"Fine-tune + SDPO","lev":["F","D"],"kind":"m","cost":1.38,"min":33,"prompt":false,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[8,10],"qr":[0,10],"sa":[0,10]}},{"k":"sft_sdpo_prompt","name":"Fine-tune + SDPO + prompt","lev":["F","D","P"],"kind":"m","cost":1.38,"min":33,"prompt":true,"o":{"nh":[10,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[5,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[7,10],"qr":[10,10],"sa":[9,10]},"h":{"nh":[7,10],"qr":[10,10],"sa":[8,10]}},{"k":"compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[10,10],"qr":[7,10],"sa":[6,10]},"h":{"nh":[9,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo","name":"Composed edit + SDPO","lev":["E*","D"],"kind":"m","cost":129.91,"min":685,"prompt":false,"o":{"nh":[7,9],"qr":[7,10],"sa":[6,10]},"h":{"nh":[7,10],"qr":[7,10],"sa":[5,10]}},{"k":"compose_sdpo_prompt","name":"Composed edit + SDPO + prompt","lev":["E*","D","P"],"kind":"m","cost":129.91,"min":685,"prompt":true,"o":{"nh":[9,10],"qr":[6,10],"sa":[7,10]},"h":{"nh":[8,10],"qr":[6,10],"sa":[7,10]}},{"k":"compose_sft","name":"Composed edit + fine-tune","lev":["E*","F"],"kind":"m","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[4,10],"sa":[3,10]},"h":{"nh":[9,10],"qr":[4,10],"sa":[3,10]}},{"k":"compose_sft_sdpo","name":"Composed edit + fine-tune + SDPO","lev":["E*","F","D"],"kind":"m","cost":130.25,"min":693,"prompt":false,"o":{"nh":[7,10],"qr":[1,10],"sa":[7,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[5,9]}},{"k":"compose_sft_prompt","name":"Composed edit + fine-tune + prompt","lev":["E*","F","P"],"kind":"m","cost":129.2,"min":668,"prompt":true,"o":{"nh":[10,10],"qr":[1,10],"sa":[0,10]},"h":{"nh":[9,10],"qr":[1,10],"sa":[0,10]}},{"k":"compose_all","name":"All four levers","lev":["E*","F","D","P"],"kind":"m","cost":130.25,"min":693,"prompt":true,"o":{"nh":[9,10],"qr":[0,10],"sa":[0,10]},"h":{"nh":[7,10],"qr":[0,10],"sa":[0,10]}},{"k":"edit_nh_all","name":"Need-to-haves edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[10,10],"qr":[5,10],"sa":[7,10]},"h":{"nh":[10,10],"qr":[5,10],"sa":[7,10]}},{"k":"edit_qr_all","name":"Quantify edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[1,10],"qr":[8,10],"sa":[5,10]},"h":{"nh":[1,10],"qr":[8,10],"sa":[4,10]}},{"k":"edit_sa_all","name":"Skill-align edit","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[0,10],"qr":[3,10],"sa":[8,10]},"h":{"nh":[0,10],"qr":[3,10],"sa":[8,10]}},{"k":"edit_inti_nh_all","name":"Need-to-haves edit, run 2","lev":["E"],"kind":"s","cost":42.96,"min":220,"prompt":false,"o":{"nh":[4,10],"qr":[2,10],"sa":[5,10]},"h":{"nh":[4,10],"qr":[2,10],"sa":[5,10]}},{"k":"edit","name":"Three edits, routed","lev":["3E"],"kind":"o","cost":128.87,"min":660,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}},{"k":"edit_sft","name":"Three edits, routed + fine-tune","lev":["3E","F"],"kind":"o","cost":129.2,"min":668,"prompt":false,"o":{"nh":[10,10],"qr":[8,10],"sa":[8,10]},"h":{"nh":[10,10],"qr":[8,10],"sa":[8,10]}}],"big":[{"k":"big_base","name":"Qwen3-8B base","lev":[],"kind":"m","cost":0,"min":0,"prompt":false,"o":{"nh":[0,40,0,8.8],"qr":[8,40,10.5,34.8],"sa":[13,28,29.5,64.2]},"h":{"nh":[0,40,0,8.8],"qr":[8,39,10.8,35.5],"sa":[13,28,29.5,64.2]}},{"k":"big_compose","name":"Composed edit","lev":["E*"],"kind":"m","cost":128.87,"min":660,"prompt":false,"o":{"nh":[32,40,65.2,89.5],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[37,40,80.1,97.4],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]}},{"k":"big_compose_prompt","name":"Composed edit + prompt","lev":["E*","P"],"kind":"m","cost":128.87,"min":660,"prompt":true,"o":{"nh":[38,40,83.5,98.6],"qr":[23,40,42.2,71.5],"sa":[20,28,52.9,84.7]},"h":{"nh":[33,40,68.0,91.3],"qr":[24,40,44.6,73.7],"sa":[20,28,52.9,84.7]}},{"k":"big_sdpo_prompt","name":"SDPO + prompt","lev":["D","P"],"kind":"m","cost":1.04,"min":25,"prompt":true,"o":{"nh":[40,40,91.2,100.0],"qr":[30,40,59.8,85.8],"sa":[28,28,87.9,100.0]},"h":{"nh":[40,40,91.2,100.0],"qr":[32,40,65.2,89.5],"sa":[28,28,87.9,100.0]}}],"gpu":2.5,"cEdit":42.96,"cSft":0.33,"cSdpo":1.04,"editApi":33.79,"qBase":0.004,"qPrompt":0.0002,"qFrontier":0.057,"hscq":[["base","Qwen3-8B base",[],[33,15],[0,20]],["edit","Three edits, routed",["3E"],[44,9],[0,20]],["sft","LoRA fine-tune",["F"],[40,10],[14,22]],["sdpo","SDPO",["D"],[77,13],[15,20]],["prompt","RULES prompt",["P"],[70,23],[20,20]],["sdpo_prompt","SDPO + prompt",["D","P"],[75,28],[20,20]],["sft_prompt","Fine-tune + prompt",["F","P"],[null,0],[23,22]]],"inti":[["Sonnet 4.6",[71.1,873,1228],{"hs":[21.2,52],"cq":[38.9,54],"nh":[0,23],"qr":[50,24],"sa":[45,20]}],["Opus 5.5",[70.8,985,1391],{"hs":[26.6,64],"cq":[21.4,42],"nh":[5.6,18],"qr":[76.5,34],"sa":[22.2,18]}],["Fable 5",[70.6,966,1368],{"hs":[23.4,64],"cq":[16,50],"nh":[0,20],"qr":[76.7,30],"sa":[27.8,18]}],["Gemini 4 Carbon",[69.3,852,1230],{"hs":[22,50],"cq":[33.9,56],"nh":[10,20],"qr":[37,27],"sa":[21.1,19]}],["Gemini 4 Argon",[68.7,298,434],{"hs":[40,20],"cq":[33.3,18],"nh":[0,8],"qr":[57.1,7],"sa":[37.5,8]}],["Opus 4.8",[68.5,900,1314],{"hs":[27.6,58],"cq":[16.7,48],"nh":[14.3,21],"qr":[65.4,26],"sa":[21.7,23]}],["Kimi K3.1 Pro",[66.6,527,791],{"hs":[22.2,36],"cq":[20.8,24],"nh":[33.3,15],"qr":[28.6,21],"sa":[41.7,12]}],["GPT-6.1 Terra Pro",[63.7,588,923],{"hs":[7.9,38],"cq":[15.6,32],"nh":[5.9,17],"qr":[20,20],"sa":[21.4,14]}]],"rj":{"nh":[6,85],"qr":[48,103],"sa":[19,89],"hs":[16,103],"cq":[48,157]},"agree":{"n":1092,"agree":1042,"strictOnly":32,"cheapOnly":15,"other":3,"r":0.958,"cells":66,"panels":[["Matched panel, first 7 arms",210,202],["Matched panel, next 8 arms",240,233],["Matched panel, last 7 arms",210,191],["Power check",432,416]]},"asof":"2026-12-08 16:30 UTC"};
+
+// Text set 2: Google developer documentation style.
+// Conclusion first, active voice, present tense, second person, bold lead-ins, code in code font.
+const T={
+style:'Google developer documentation style',
+foot:'Strict judge: claude-opus-5-5. Cheap judge: Claude Haiku. Base model: Qwen3-8B.',
+ov:{
+  info:{
+    frontier:'The highest-scoring single model. Ties go to the lower build cost.',
+    weights:'The highest-scoring arm that needs no system prompt, excluding the Frontier pick.',
+    free:'The highest-scoring arm with a $0 build cost.'
+  },
+  subTie:(s,u,n,cost,name2,cost2)=>n===1
+    ? `${s}${u==='idx'?' on the index':' pass rate'}. Ties ${name2} at ${cost} instead of ${cost2}.`
+    : `${s}${u==='idx'?' on the index':' pass rate'}. Cheapest of ${n+1} arms at this score (${cost}).`,
+  subLead:(s,u,gap)=>`${s}${u==='idx'?' on the index':' pass rate'}. ${gap} points ahead of rank 2.`,
+  subWeights:(s,u,cost,time)=>`${s}${u==='idx'?' on the index':' pass rate'} with no system prompt. ${cost} to build.`,
+  subFree:(s,u,gain)=>`${s}${u==='idx'?' on the index':' pass rate'} for $0. ${gain} points over the base model.`,
+  subBase:(s,u)=>`${s}${u==='idx'?' on the index':' pass rate'}. The base model, and the reference for every gain.`,
+  axisCost:'One-time build cost per arm (USD, log scale)',
+  axisTime:'Build time per arm (log scale)',
+  ref:v=>`8 frontier models, same judge: ${v}`,
+  find:{
+    index:'<b>TL;DR:</b> The RULES prompt scores 230 for $0. SDPO + prompt scores 260 for $1.04 and 25 minutes of GPU time. The composed edit also scores 260 but costs $128.87 and 11 hours. Every other arm sits under the line.',
+    nh:'<b>TL;DR:</b> The RULES prompt reaches 70% for $0, fine-tune + prompt 90% for $0.33, and SDPO + prompt 100% for $1.04. The cheap judge scores fine-tune + prompt at only 40%, so treat that point with caution. Six other arms also reach 100%, and each costs more. The base model scores 0%.',
+    qr:'<b>TL;DR:</b> The RULES prompt reaches 70% for $0, the fine-tune 90% for $0.33, and the composed edit 100% for $128.87. <b>Caveat:</b> on the power check, the composed edit drops to 75% (30/40), which matches SDPO + prompt.',
+    sa:'<b>TL;DR:</b> The RULES prompt reaches 90% for $0 and SDPO + prompt reaches 100% for $1.04. The base model already scores 70%, so this criterion has the least headroom.',
+    big:'<b>TL;DR:</b> With 108 outputs per arm, SDPO + prompt scores 275 and the composed edit scores 255. The gap comes from need-to-haves: 40/40 versus 32/40 (z = 2.98). This panel covers four arms.'
+  },
+  read:'<b>Read the chart:</b> The blue line connects the arms with the best score for their build cost. An arm under the line is beaten by an arm that costs the same or less. Hover over a square for its data. The dashed line marks the pooled score of 8 frontier models on the same judge.',
+  note:'<b>Status:</b> All 22 arms are complete, with zero lost verdicts on the strict judge. Two editor runs are still in progress and are not included. For limits and corrections, see <a href="#methodology">Methodology</a>.'
+},
+lb:{
+  h:'Every panel, every arm',
+  intro:'<p>This page lists the complete results for each panel. A table shows the conversation count wherever it differs from 10.</p><p><b>NH</b> is need-to-haves, <b>QR</b> is quantify, and <b>SA</b> is skill-align. The index is the sum of the three pass rates.</p>',
+  arms:{h:'Lever arms, matched panel',
+    p:'22 arms answer the same 10 openings per criterion. Click a column heading to sort. Rows marked <b>3 models</b> route each criterion to a different model, so they are unranked. Rows marked <b>single edit</b> score one edit on all three criteria.'},
+  big:{h:'Power check, n = 108 per arm',
+    p:'Four arms answer 40 need-to-haves, 40 quantify, and 28 skill-align openings. The <b>95%</b> columns show Wilson intervals. Use this table to confirm that a gap on the matched panel is real.',
+    cap:'<b>Fig. 1</b>&nbsp; Pass rate (dot) and Wilson 95% interval (line) per arm and criterion.'},
+  spec:{h:'One edit, three criteria',
+    p:'Each edit targets one criterion. This table shows what the edit does to the other two. The bold cell is the target. The two need-to-haves rows come from two editor runs on identical inputs: the first scores 100% and the second scores 40%.'},
+  coll:{h:'Collateral criteria',
+    p:'No lever targets these two criteria. The 210 outputs from the first seven arms are judged against them. The small number is the applicable-conversation count out of 30. <b>n/a</b> means nothing was applicable, which is different from 0%.'},
+  front:{h:'Frontier models, published Project Inti results',
+    p:'These are the published results for 8 frontier models, produced by the official Runner across 73 persona and goal pairs and 53 criteria. The conversations differ from the lever panels, so treat these numbers as a reference. The last row is the strict judge on a sample of the same conversations.',
+    pooled:'Pooled, strict judge re-run'},
+  agree:{h:'Judge agreement',
+    p:'Both judges score the same 1,092 outputs and agree on 95.4% of them. When they disagree, the cheap judge is usually the one that fails the output. 26 of those 32 cases are need-to-haves verdicts.',
+    t1:'Same verdict, 1,042 of 1,092 pairs', t2:'Strict-only passes : cheap-only passes', t3:'Pass-rate correlation across 66 cells', t4:'Verdicts lost by the strict judge'}
+},
+fit:{
+  h:'Match the lever to the criterion',
+  intro:'<p><b>TL;DR:</b> Start with prompt + SDPO. Use a weight edit for a single content habit. Keep the fine-tune out of stacks. None of the four levers fixes a conversational skill.</p><p>The first table is measured. The second table is a hypothesis that extends the pattern to all 53 official criteria.</p>',
+  t1h:'Five tracked criteria',
+  t1p:'Scores come from the strict judge. The power check supplies the score where it exists (n = 40, 40, and 28). Otherwise the matched panel supplies it (n = 10). Every arm is a single model unless it is marked "routed".',
+  rows:[
+    ['Need-to-haves','Elicit and label the learner\'s must-haves.','<b>SDPO + prompt: 100%</b> (40/40)','First need-to-haves edit 100% (n = 10), composed edit + prompt 95%, composed edit 80%, fine-tune 80%, prompt 70%','Second need-to-haves edit 40%, quantify edit 10%, skill-align edit 0%'],
+    ['Skill-align','Tie advice to the learner\'s stated skills.','<b>SDPO + prompt: 100%</b> (28/28)<br><b>Composed edit: 100%</b> (28/28)','Prompt 90%, SDPO 90%, composed edit + prompt 71%','Fine-tune 30%. Six of seven fine-tune stacks score 0–30%.'],
+    ['Quantify','Push for numbers and measurable results.','<b>Composed edit: 75%</b> (30/40)<br><b>SDPO + prompt: 75%</b> (30/40)','Fine-tune 90% (n = 10), quantify edit 80% (n = 10), prompt 70%','SDPO without the prompt 10%. All seven fine-tune stacks score 0–40%.'],
+    ['Hard and soft skills','Cover both hard and soft skills.','<b>SDPO: 77%</b> (n = 13, collateral)','SDPO + prompt 75% (n = 28), prompt 70% (n = 23)','Routed edits 44%, fine-tune 40%. The base model scores 33%.'],
+    ['Coaching question','Ask a real coaching question.','<b>None.</b> The best score is 23%.','Fine-tune + prompt 23%, prompt 20%, SDPO + prompt 20%','Base model 0%, routed edits 0%']
+  ],
+  patH:'The pattern',
+  pat:'<ul><li><b>Rule-like behaviors:</b> If you can state the behavior as a rule, the prompt delivers it and SDPO bakes the prompt into the weights. Together they reach 100% on need-to-haves and skill-align.</li><li><b>Content habits:</b> Quantify means always asking for the number. Weight levers match or beat instruction here, and SDPO without the prompt loses the habit (10%).</li><li><b>Conversational skills:</b> The coaching question stays at or under 23% with every lever. It needs a training signal that rewards the move itself.</li></ul>',
+  t2h:'Six families of the 53 official criteria',
+  t2p:'Family sizes come from the project crosswalk of the official set. Only the first row uses data from this site, and that data covers 5 of 21 criteria. Treat the other rows as a routing guess.',
+  fam:[
+    ['Actionability','21','Prompt + SDPO first. Add a weight edit only for one stubborn habit.','These are rule-like advising behaviors. Three of them reach 100% this way for about $1.','Measured on 5 of 21'],
+    ['Clarification','7','Reward-based post-training, multi-turn','Asking the right question is a turn-level skill. The closest probe, the coaching question, does not move under any lever.','Indirect: coaching score'],
+    ['Belonging','9','Prompt or SDPO, behind a safety gate','Tone is instructable. The risk is regression, so gate on it instead of averaging.','Untested'],
+    ['Factuality','7','Retrieval. None of the four levers.','A prompt, an edit, or an adapter cannot add facts the model lacks.','Untested on this site'],
+    ['Linkage','5','Prompt + retrieval','Using the learner\'s record takes an instruction plus access to the record.','Untested'],
+    ['Message craft','4','Fine-tune alone, never stacked','Imitation learning is good at style, but the fine-tune collapses quantify in every stack.','Untested. The collapse is measured.']
+  ],
+  botH:'Recommendations',
+  bot:'<ul><li><b>Default to prompt + SDPO:</b> It is the best measured single model and costs about $1 to build.</li><li><b>Reserve weight edits for one content habit:</b> Budget for several runs at about $43 each, because one run did not reproduce.</li><li><b>Use the fine-tune alone or skip it.</b></li><li><b>Plan reward-based training for conversational skills:</b> No lever on this site moves them.</li><li><b>Test the hypothesis cheaply:</b> Run SDPO + prompt across all 53 criteria once with the cheap judge.</li></ul>'
+},
+next:{
+  h:'What raises the scores next',
+  intro:'<p><b>TL;DR:</b> Re-distill a better teacher prompt first. It costs about $1 and targets the two open criteria. Then explain the fine-tune collapse before you run any gradient-based training, including reinforcement learning.</p><p>Three gaps remain: quantify stalls at 75%, the coaching question sits near 20%, and every test is single-turn. The six items on this page are hypotheses, each with a first test that can falsify it.</p>',
+  gapH:'The gaps',
+  gapP:'Strict judge, single models only. The power check supplies the score where it exists.',
+  gap:[
+    ['Need-to-haves','SDPO + prompt','100% <small>40/40</small>','Closed on this panel. Multi-turn behavior and a reproducible edit remain open.'],
+    ['Skill-align','SDPO + prompt, tied with the composed edit','100% <small>28/28</small>','Closed on this panel. The prompt still carries part of it: SDPO alone scores 90%.'],
+    ['Quantify','Composed edit, tied with SDPO + prompt','75% <small>30/40</small>','<b>The main gap.</b> Two unrelated levers stall at 75%. The fine-tune scores 90% at n = 10 but cannot be stacked.'],
+    ['Hard and soft skills','SDPO (collateral)','77% <small>n=13</small>','Never targeted, and the n is thin. Build a matched panel before you claim anything.'],
+    ['Coaching question','None','23% <small>best</small>','<b>The floor.</b> The base model and the edits score 0%. Every other lever scores 14–23%.']
+  ],
+  hypH:'Six hypotheses',
+  hypP:'Each item states the idea, the reasoning, and the first test.',
+  testLab:'First test:',
+  hyps:[
+    {t:'Variable-reward reinforcement learning, starting from SDPO + prompt',
+     b:'<p>The fine-tune imitates a teacher and SDPO distills a prompt. Both stall at quantify 75% and coaching 20%. Online reinforcement learning uses the judge as the reward, so it optimizes the metric directly.</p><ul><li><b>Variable reward:</b> Score each criterion separately. Each round, reweight toward the criterion that fails most.</li><li><b>Process reward:</b> Reward the move itself, such as an open coaching question or a request for a number.</li><li><b>Floor constraint:</b> Zero the reward when a solved criterion drops. The fine-tune collapse shows why you need this.</li><li><b>Guardrails:</b> Add a KL penalty to the starting model, and gate on a held-out judge.</li></ul>',
+     test:'Train on the coaching question only, from SDPO + prompt, for 200 rollouts. Use the cheap judge as the reward and the strict judge as the gate. Success means coaching over 40% with need-to-haves and skill-align still at 100%.'},
+    {t:'Use the cheap reward signal that already exists',
+     b:'<p>Reinforcement learning is affordable only when scoring is cheap. The cheap judge matches the strict judge on 95.4% of 1,092 verdicts, but it is stricter on need-to-haves, so keep the strict judge as the gate. About 5,100 stored verdicts are also available to train a local reward model.</p>',
+     test:'Train a small reward model on the stored verdicts and hold out 20%. Adopt it only if its agreement with the strict judge matches or beats the cheap judge.'},
+    {t:'Extend the distillation instead of the edit',
+     b:'<p>SDPO + prompt adds 140 index points for $1.04. SDPO distills the RULES teacher prompt, and that prompt has no rule for the coaching question and a weak rule for quantify. Those are the two criteria where the scores stall.</p>',
+     test:'Add an explicit coaching-question rule and a sharper quantify rule to the teacher prompt. Re-distill (25 minutes of GPU time) and rerun the matched panel. Success means quantify over 75% and coaching over 30%.'},
+    {t:'Explain and contain the fine-tune collapse',
+     b:'<p>Seven single-model stacks include the fine-tune. Quantify scores 0–40% in all seven, and skill-align scores 0–30% in six of them. Need-to-haves stays at 70–100%. Until you understand the cause, gradient-based post-training is unsafe. One candidate cause: the training traces over-represent a single behavior.</p>',
+     test:'Read 20 collapsed outputs next to 20 fine-tune-only outputs. Then retrain with criterion-balanced batches and a KL term to the base model, and rerun fine-tune + SDPO. Success means quantify and skill-align stay over their no-fine-tune levels.'},
+    {t:'Price the weight edit as a lottery',
+     b:'<p>One editor run scores 100% on need-to-haves with no collateral damage. A second run on identical inputs scores 40% and damages quantify. At about $43 per run, that is a draw, and the method is unproven. If a run succeeds with probability p, a usable edit costs 43 / p dollars. The value of p is unknown.</p>',
+     test:'The need-to-haves run built from real Project Inti failures is draw three, and it is in progress. If it scores high and clean, the practice data was the problem. Otherwise, estimate p from 3–5 runs before you spend more.'},
+    {t:'Close the measurement gaps',
+     b:'<p>Every result is single-turn, and the benchmark is multi-turn. Hard and soft skills and the coaching question have collateral data only. Generation stops at 320 tokens. In the composed edit, the quantify and skill-align edits cost each other points.</p>',
+     test:'Build matched panels for the coaching question and for hard and soft skills (n = 40). Regenerate the top three arms with a 768-token limit. Run SDPO + prompt once through the official multi-turn Runner.'}
+  ],
+  orderH:'Recommended order',
+  order:'<ul><li><b>Hypothesis 3 first:</b> It costs about $1 and 25 minutes, and it targets both open criteria.</li><li><b>Hypothesis 4 second:</b> No gradient-based training is safe before it.</li><li><b>Hypotheses 2 and 1 next:</b> Start from SDPO + prompt, apply the floor constraint, and train the coaching question first.</li><li><b>Hypothesis 5:</b> A spending decision that the in-progress run informs.</li><li><b>Hypothesis 6:</b> Runs in parallel with the others.</li></ul>'
+},
+meth:{
+  h:'How the leaderboard ranks levers',
+  intro:'<p><b>TL;DR:</b> Each arm is the base model plus zero or more levers. The leaderboard scores every arm on three CareerBench criteria with one judge, sums the pass rates into an index, and plots that index against the one-time cost of building the arm.</p><p>This page documents how each number is produced, how to read each chart, and where the numbers are weak.</p>{{fig1}}<div class="figcap"><b>Fig. 1</b>&nbsp; Top 10 single models on the Lever Index. Strict judge, matched panel.</div>',
+  flow:[['Opening','One user message from the panel.'],['Output','The arm writes one reply, up to 320 new tokens.'],['Applicability','The judge decides whether the criterion applies.'],['Verdict','The judge returns PASS or FAIL with a reason.'],['Pass rate','PASS divided by PASS + FAIL.'],['Index','The sum of three pass rates.']],
+  secs:[
+   {t:'Two panels and one reference',
+    b:'<p>The leaderboard uses two panels of openings. An opening is the first user message of a conversation.</p><div class="tw"><table class="dt"><thead><tr><th class="l">Panel</th><th>Openings (NH / QR / SA)</th><th>Arms</th><th>Outputs</th><th class="l">Purpose</th></tr></thead><tbody><tr><td class="l"><b>Matched panel</b></td><td>10 / 10 / 10</td><td>22</td><td>660</td><td class="l wrap">Ranks every arm on identical openings.</td></tr><tr><td class="l"><b>Power check</b></td><td>40 / 40 / 28</td><td>4</td><td>432</td><td class="l wrap">Confirms the top arms with tighter intervals.</td></tr><tr><td class="l"><b>Project Inti (published)</b></td><td>73 persona and goal pairs</td><td>8 frontier models</td><td>–</td><td class="l wrap">Reference only. Different conversations, 53 criteria.</td></tr></tbody></table></div><p>Every arm in a panel receives the same openings, so a gap between two arms comes from the arms.</p>'},
+   {t:'How a score is computed',
+    b:'{{flow}}<div class="figcap"><b>Fig. 2</b>&nbsp; From one opening to the index.</div><p>The judge makes two calls per output: one for applicability and one for the verdict.</p><div class="formula">pass rate = 100 &times; PASS / (PASS + FAIL)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lever Index = NH + QR + SA&nbsp;&nbsp;(0 to 300)</div><ul><li><b>Not applicable:</b> The output leaves the denominator. This happens once on the strict judge: composed edit + SDPO scores 7/9 on need-to-haves.</li><li><b>Lost verdicts:</b> A call that returns no verdict is counted separately and never as a FAIL. The strict judge loses 0 of 1,092. The cheap judge loses 1.</li><li><b>Ranking:</b> Higher score first. Ties go to the lower build cost, then the shorter build time.</li><li><b>Three routed models:</b> These rows send each criterion to a different model. You cannot deploy them as one model, so they are unranked.</li></ul><p>The <b>Overview</b> tabs map to these scores:</p><div class="tw"><table class="dt"><thead><tr><th class="l">Tab</th><th class="l">Score</th><th class="l">Panel</th></tr></thead><tbody><tr><td class="l"><b>Lever Index</b></td><td class="l">NH + QR + SA, 0–300</td><td class="l">Matched panel, n = 30 per arm</td></tr><tr><td class="l"><b>Need-to-haves</b>, <b>Quantify</b>, <b>Skill-align</b></td><td class="l">Pass rate for one criterion, 0–100%</td><td class="l">Matched panel, n = 10 per arm</td></tr><tr><td class="l"><b>Power check</b></td><td class="l">NH + QR + SA, 0–300</td><td class="l">Larger panel, n = 108 per arm</td></tr></tbody></table></div>'},
+   {t:'The four levers',
+    b:'<p>Each lever changes the base model in a different way. The codes appear in every table and chart.</p><div class="tw"><table class="dt"><thead><tr><th class="l">Code</th><th class="l">Lever</th><th class="l">What it changes</th><th>Build cost</th><th>Build time</th></tr></thead><tbody><tr><td class="l"><b>P</b></td><td class="l">RULES prompt</td><td class="l wrap">A 127-word system prompt. The weights stay unchanged.</td><td>$0</td><td>0 min</td></tr><tr><td class="l"><b>D</b></td><td class="l">SDPO</td><td class="l wrap">An adapter that distills the prompted behavior into the weights.</td><td>$1.04</td><td>25 min</td></tr><tr><td class="l"><b>F</b></td><td class="l">LoRA fine-tune</td><td class="l wrap">An adapter trained on Project Inti traces.</td><td>$0.33</td><td>8 min</td></tr><tr><td class="l"><b>E</b></td><td class="l">Weight edit</td><td class="l wrap">Replacement values for a few weight tensors, found by an editor agent for one criterion.</td><td>$42.96</td><td>3 h 40 min</td></tr><tr><td class="l"><b>E*</b></td><td class="l">Composed edit</td><td class="l wrap">All three edits in one model. Six tensors change.</td><td>$128.87</td><td>11 h</td></tr><tr><td class="l"><b>3E</b></td><td class="l">Three edits, routed</td><td class="l wrap">Three models, one per criterion, each scored only on its own criterion.</td><td>$128.87</td><td>11 h</td></tr></tbody></table></div><p>To build a stack, <code>gen_multi.py</code> copies the edited tensors first, merges each adapter into the weights, and adds the prompt at inference.</p>'},
+   {t:'The judges',
+    b:'<ul><li><b>Strict judge:</b> <code>claude-opus-5-5</code> with the official rubric. Every ranking on this site uses it.</li><li><b>Cheap judge:</b> Claude Haiku with the same rubric and the same outputs. It cross-checks the strict judge.</li><li><b>Project Inti judges:</b> The published run uses the official Runner, the Batch API, and the judge that the benchmark configures per criterion.</li></ul><p>The two judges return the same verdict on 1,042 of 1,092 outputs (95.4%). The strict judge alone passes 32 outputs and the cheap judge alone passes 15. Of those 32, 26 are need-to-haves verdicts and 19 come from arms that include the fine-tune.</p><p>The strict judge also scores a sample of the Project Inti conversations. The pooled results land inside the published ranges: need-to-haves 7.1% (published 0–33%), quantify 46.6% (20–77%), and skill-align 21.3% (21–45%).</p>'},
+   {t:'Cost and time',
+    b:'<p>Every arm runs the same 8B model on the same GPU, so per-query cost is nearly identical. The arms differ in build cost, which you pay once.</p><ul><li><b>GPU rate:</b> $2.50 per hour. This is an assumption, not a billed figure.</li><li><b>Weight edit:</b> $33.79 of API spend for the editor search (measured on one run) plus 3 h 40 min of GPU time ($9.17), for $42.96. Every edit uses this estimate.</li><li><b>Composed edit:</b> Three edits, $128.87 and 11 hours.</li><li><b>Fine-tune:</b> 8 minutes of GPU time, $0.33.</li><li><b>SDPO:</b> 25 minutes of GPU time, $1.04.</li><li><b>Prompt:</b> $0.</li><li><b>Per-query cost:</b> About $0.0040. The prompt adds about $0.0002. A frontier model costs about $0.057.</li></ul><div class="formula">points per dollar = (arm index &minus; base index) / build cost</div>'},
+   {t:'Reading the charts',
+    b:'<h4>Ranking list</h4><p>The <b>Top 15</b> table lists rank, score, build cost, and build time. A blue square next to a name marks an arm on the Pareto frontier.</p><h4>Pareto frontier</h4><p>The chart plots score against build cost or build time. The blue line connects the arms with the best score for their cost. An arm under the line is beaten by an arm that costs the same or less.</p><ul><li><b>Log axis:</b> A log scale has no zero, so $0 gets its own position left of the axis break.</li><li><b>Markers:</b> Gray squares are arms under the line. Hollow squares are rows with three routed models.</li><li><b>Dashed line:</b> The pooled strict-judge score of 8 frontier models, measured on different conversations.</li></ul><h4>Confidence intervals</h4><p>A pass rate from 10 conversations is coarse: one conversation moves it 10 points. The power check reports a Wilson 95% interval for each rate.</p>{{fig2}}<div class="figcap"><b>Fig. 3</b>&nbsp; Power check. Two intervals that do not overlap indicate a real difference.</div>'},
+   {t:'Limits',
+    b:'<ul><li><b>Single-turn:</b> Each test is one opening and one reply. The benchmark is multi-turn.</li><li><b>Small n:</b> The matched panel has 10 openings per criterion. Ignore gaps under 30 points on a single criterion, and check the power check instead.</li><li><b>3 of 53 criteria:</b> The index covers three criteria from one family.</li><li><b>Generation limit:</b> Each output stops at 320 new tokens. 77% of base-model outputs end mid-sentence, versus 0–43% for the six other arms measured, so gains over the base model are upper bounds.</li><li><b>Edit reproducibility:</b> Two editor runs on identical inputs score 100% and 40% on need-to-haves.</li><li><b>Collateral criteria:</b> Hard and soft skills and the coaching question have thin n and no matched panel.</li><li><b>Cost estimates:</b> The GPU rate is assumed, and the edit cost comes from one measured run.</li></ul>'},
+   {t:'Corrections',
+    b:'<p>Earlier versions of these numbers contained errors. Every number on this site comes from the corrected verdict files.</p><div class="tw"><table class="dt"><thead><tr><th class="l">Error</th><th class="l">Status</th><th class="l">Effect and correction</th></tr></thead><tbody><tr><td class="l wrap"><b>Judge output limit of 300 tokens</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">Some calls ended before the verdict and were counted as FAIL: 13.3% of strict verdicts and 25.1% of cheap verdicts. The limit is now 1,500, and every panel is rerun.</td></tr><tr><td class="l wrap"><b>Same error in the 3-call judge</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">A lost call became a FAIL vote. The majority now counts only calls that return a verdict.</td></tr><tr><td class="l wrap"><b>Agreement figure from contaminated data</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">The published r = 0.96, and the later 96.5% over 882 pairs with "symmetric" errors, are superseded. Over all 1,092 pairs, agreement is 95.4% and the errors are asymmetric (32 versus 15).</td></tr><tr><td class="l wrap"><b>Second edit run mislabeled</b></td><td class="l"><span class="pilltag">Fixed</span></td><td class="l wrap">It was described as using new Project Inti traces. It used the same inputs as the first run, so it measures run-to-run variance.</td></tr><tr><td class="l wrap"><b>Empty denominators shown as 0%</b></td><td class="l"><span class="pilltag">Fixed here</span></td><td class="l wrap">This site shows n/a when nothing is applicable.</td></tr><tr><td class="l wrap"><b>Outputs stop at 320 tokens</b></td><td class="l"><span class="pilltag open">Open</span></td><td class="l wrap">The outputs need regeneration with a higher limit. See <b>Limits</b>.</td></tr><tr><td class="l wrap"><b>Failed calls shrink n silently</b></td><td class="l"><span class="pilltag open">Open</span></td><td class="l wrap">The pipeline does not report them. This site counts lost and not-applicable verdicts from the raw files.</td></tr></tbody></table></div><h4>Numbers that moved after the judge fix</h4><div class="tw"><table class="dt" style="max-width:760px"><thead><tr><th class="l">Measure</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td class="l">Frontier models, need-to-haves</td><td>0.5%</td><td><b>7.1%</b></td></tr><tr><td class="l">Frontier models, skill-align</td><td>4.3%</td><td><b>21.3%</b></td></tr><tr><td class="l">Frontier models, quantify</td><td>43.9%</td><td><b>46.6%</b></td></tr><tr><td class="l">Fine-tune, need-to-haves</td><td>20%</td><td><b>80%</b></td></tr><tr><td class="l">Fine-tune + prompt, need-to-haves</td><td>10%</td><td><b>90%</b></td></tr><tr><td class="l">SDPO + prompt, need-to-haves</td><td>70%</td><td><b>100%</b></td></tr><tr><td class="l">RULES prompt, need-to-haves</td><td>50%</td><td><b>70%</b></td></tr><tr><td class="l">Base model, skill-align</td><td>50%</td><td><b>70%</b></td></tr></tbody></table></div><h4>Retracted claims</h4><ul><li><b>"Only the weight edit moves need-to-haves":</b> Four levers move it, and SDPO + prompt reaches 100%.</li><li><b>"The strict judge is much harsher than the published run":</b> After the fix, its results land inside the published ranges.</li></ul>'},
+   {t:'Runs in progress',
+    b:'<p>Two editor runs are running or queued. Their results are not on this site.</p><ul><li><b>Quantify edit, second run:</b> Uses the same practice inputs as the first run and tests whether the quantify edit reproduces. Budget: $35.</li><li><b>Need-to-haves edit from real failures:</b> Uses 24 practice records built from Project Inti failure traces, none of which appear in the test panels. It starts when the quantify run finishes.</li></ul><p>When a run finishes, its edit generates outputs for all three criteria and both judges score them. The project spend limit is $300.</p>'}
+  ]
+}
+};
+
+// ------------------------------------------------------------------ helpers
+const CR=['nh','qr','sa'];
+const CRN={nh:'Need-to-haves',qr:'Quantify',sa:'Skill-align',hs:'Hard and soft skills',cq:'Coaching question'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rate=a=>a&&a[1]?100*a[0]/a[1]:null;
+const VIEWS=[
+  {k:'index',lab:'Lever Index',set:'arms',max:300,unit:'',col:'INDEX',ico:'<path d="M9 2v14M2 9h14M4 4l10 10M14 4L4 14"/>'},
+  {k:'nh',lab:'Need-to-haves',set:'arms',max:100,unit:'%',col:'PASS',ico:'<path d="M9 2l6 2v5c0 3.5-2.6 6-6 7-3.4-1-6-3.5-6-7V4z"/><path d="M6.3 9l2 2 3.5-3.8"/>'},
+  {k:'qr',lab:'Quantify',set:'arms',max:100,unit:'%',col:'PASS',ico:'<path d="M3 15V9M7.5 15V4M12 15v-8M16 15v-4"/>'},
+  {k:'sa',lab:'Skill-align',set:'arms',max:100,unit:'%',col:'PASS',ico:'<rect x="2.5" y="5.5" width="13" height="9.5" rx="1.5"/><path d="M6.5 5.5V4a1 1 0 011-1h3a1 1 0 011 1v1.5"/>'},
+  {k:'big',lab:'Power check',set:'big',max:300,unit:'',col:'INDEX',ico:'<circle cx="9" cy="9" r="6.5"/><path d="M9 5.5V9l2.5 1.5"/>'}
+];
+const VIEW=k=>VIEWS.find(v=>v.k===k);
+let S={view:'index',mode:'cost',page:'overview',judge:'o',sort:'score',dir:-1};
+
+function score(a,view,j){
+  const s=a[j||'o'];
+  if(view==='index'||view==='big') return CR.reduce((t,c)=>t+rate(s[c]),0);
+  return rate(s[view]);
+}
+function pool(view){return view==='big'?D.big:D.arms.filter(a=>a.kind!=='o');}
+function ranked(view,j){
+  return pool(view).slice().sort((a,b)=>score(b,view,j)-score(a,view,j)||a.cost-b.cost||a.min-b.min||a.lev.length-b.lev.length||a.name.localeCompare(b.name));
+}
+function frontier(view,mode,j){
+  const x=a=>mode==='cost'?a.cost:a.min;
+  const p=pool(view).slice().sort((a,b)=>x(a)-x(b)||score(b,view,j)-score(a,view,j)||a.lev.length-b.lev.length);
+  const out=[];let best=-1;
+  p.forEach(a=>{const s=score(a,view,j);if(s>best+1e-9){out.push(a);best=s;}});
+  return out;
+}
+const fScore=(v,view)=>VIEW(view).unit==='%'?Math.round(v)+'%':String(Math.round(v));
+const fCost=c=>c===0?'$0':'$'+c.toFixed(2);
+function fTime(m){if(m===0)return '0 min';if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'');}
+function glyph(lev,big){
+  const has=l=>lev.includes(l);
+  const e=has('E*')?'E*':has('3E')?'3E':has('E')?'E':'';
+  return `<span class="lv${big?' big':''}" aria-label="levers: ${lev.join(' ')||'none'}">`+
+    `<i class="e${e?' y':''}">${e||'E'}</i><i class="${has('F')?'y':''}">F</i><i class="${has('D')?'y':''}">D</i><i class="${has('P')?'y':''}">P</i></span>`;
+}
+const code=lev=>lev.length?lev.join(''):'–';
+
+// ------------------------------------------------------------------ nav
+const PAGES=[['overview','Overview'],['leaderboards','All Leaderboards'],['fit','Lever fit'],['next','Next steps'],['methodology','Methodology']];
+function go(p,anchor){
+  S.page=p;
+  PAGES.forEach(([k])=>$('p-'+k).classList.toggle('on',k===p));
+  [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.k===p));
+  if(location.hash.slice(1).split('/')[0]!==p) history.replaceState(null,'','#'+p);
+  if(anchor){const el=$(anchor);if(el){el.scrollIntoView();return;}}
+  window.scrollTo(0,0);
+}
+function initNav(){
+  $('nav').innerHTML=PAGES.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('');
+  $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k);});
+  $('styleBadge').textContent=T.style;
+  $('foot').innerHTML=`<span>Index Scenario Lab</span><span>Data as of ${D.asof}</span><span>Text style: ${T.style}</span><span>${T.foot}</span>`;
+}
+
+// ------------------------------------------------------------------ overview
+function renderOverview(){
+  const V=VIEW(S.view), j='o';
+  $('pills').innerHTML=VIEWS.map(v=>`<button data-k="${v.k}" class="${v.k===S.view?'on':''}"><svg width="18" height="18" viewBox="0 0 18 18">${v.ico}</svg>${v.lab}</button>`).join('');
+  const R=ranked(S.view,j), top=R[0], sTop=score(top,S.view,j);
+  const ties=R.filter(a=>a!==top&&Math.abs(score(a,S.view,j)-sTop)<1e-9);
+  const base=pool(S.view).find(a=>a.lev.length===0), sBase=score(base,S.view,j);
+  const wOnly=R.find(a=>!a.prompt&&a!==top)||R.find(a=>!a.prompt);
+  const free=R.find(a=>a.cost===0&&a!==top&&a!==wOnly)||R.find(a=>a.cost===0);
+  const u=V.unit==='%'?'pct':'idx';
+  const card=(lab,tip,a,sub)=>`<div class="pick"><div class="eyebrow">${lab}<span class="info" tabindex="0" data-tip="${esc(tip)}">i</span></div>`+
+    `<div class="pickname">${glyph(a.lev,1)}<h2>${a.name}</h2></div><div class="picksub">${sub}</div></div>`;
+  const s1=ties.length? T.ov.subTie(fScore(sTop,S.view),u,ties.length,fCost(top.cost),ties[0].name,fCost(ties[0].cost))
+                      : T.ov.subLead(fScore(sTop,S.view),u,Math.round(sTop-score(R[1],S.view,j)));
+  const s2=T.ov.subWeights(fScore(score(wOnly,S.view,j),S.view),u,fCost(wOnly.cost),fTime(wOnly.min));
+  const sF=score(free,S.view,j);
+  const s3=free===base?T.ov.subBase(fScore(sF,S.view),u):T.ov.subFree(fScore(sF,S.view),u,Math.round(sF-sBase));
+  $('picks').innerHTML=card('Frontier',T.ov.info.frontier,top,s1)+card('Weights only',T.ov.info.weights,wOnly,s2)+card('No build cost',T.ov.info.free,free,s3);
+  $('chartTitle').textContent='Pareto Frontier: '+V.lab;
+  $('chartLegend').innerHTML=`<span><i class="sw" style="background:var(--blue)"></i>Best score for the cost</span>`+
+    `<span><i class="sw" style="background:var(--dom)"></i>Other arms</span>`+
+    (S.view==='big'?'':`<span><i class="sw" style="border:1.5px solid var(--domline);background:#fff"></i>Three routed models</span>`)+
+    `<span><svg width="20" height="8"><line x1="0" y1="4" x2="20" y2="4" stroke="#8c867e" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Frontier models</span>`;
+  $('modeSeg').innerHTML=['cost','time'].map(m=>`<button data-m="${m}" class="${S.mode===m?'on':''}">${m==='cost'?'Cost':'Time'}</button>`).join('');
+  $('axCap').textContent=S.mode==='cost'?T.ov.axisCost:T.ov.axisTime;
+  drawPareto();
+  // top table
+  const F=new Set(frontier(S.view,S.mode,j).map(a=>a.k));
+  const rows=R.slice(0,15).map((a,i)=>`<tr><td class="nm"><div class="nmrow"><span class="rk r${i+1}">${i+1}</span>${glyph(a.lev)}<span class="t">${a.name}${F.has(a.k)?'<i class="dot" title="Best score for the cost"></i>':''}</span></div></td>`+
+    `<td>${fScore(score(a,S.view,j),S.view)}</td><td>${fCost(a.cost)}</td><td>${fTime(a.min)}</td></tr>`).join('');
+  $('top15').innerHTML=`<thead><tr><th>Top ${Math.min(15,R.length)}</th><th>${V.col}</th><th>Build $</th><th>Build time</th></tr></thead><tbody>${rows}</tbody>`;
+  $('viewAll').textContent='View all leaderboards';
+  $('ovFind').innerHTML=T.ov.find[S.view];
+  $('ovRead').innerHTML=T.ov.read;
+  $('ovNote').innerHTML=T.ov.note;
+  ['ovFind','ovRead','ovNote'].forEach(id=>{$(id).style.display=T.lean?'none':'';});
+}
+
+function drawPareto(){
+  const V=VIEW(S.view), j='o', mode=S.mode;
+  const W=780,H=540,L=54,Rm=18,Tm=30,B=44;
+  const X1=W-Rm-10, XZ=L+30, X0=L+92, YB=H-B, YT=Tm;
+  const lo=mode==='cost'?0.1:1, hi=mode==='cost'?300:1000;
+  const xv=a=>mode==='cost'?a.cost:a.min;
+  const x=v=>v<=0?XZ:X0+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(X1-X0);
+  const ymax=V.max*1.09, y=v=>YB-(v/ymax)*(YB-YT);
+  const ticks=mode==='cost'?[[0,'$0'],[0.1,'$0.10'],[1,'$1'],[10,'$10'],[100,'$100']]:[[0,'0'],[1,'1 min'],[10,'10 min'],[60,'1 h'],[600,'10 h']];
+  const ystep=V.max===300?50:20;
+  let g='';
+  for(let v=0;v<=V.max;v+=ystep){
+    g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="#ebe6de" stroke-width="1"/>`+
+       `<text x="${L-12}" y="${y(v)+4.5}" text-anchor="end" font-family="var(--mono)" font-size="12.5" fill="#55514b">${v}${V.unit}</text>`;
+  }
+  g+=`<line x1="${L}" x2="${W-Rm}" y1="${YB}" y2="${YB}" stroke="#bdb7ae" stroke-width="1"/><line x1="${L}" x2="${L}" y1="${YT-8}" y2="${YB}" stroke="#ebe6de"/>`;
+  // axis break between the zero gutter and the log scale
+  const xb=(XZ+X0)/2+6;
+  g+=`<rect x="${xb-5}" y="${YB-5}" width="10" height="10" fill="#fff"/><path d="M${xb-6} ${YB+5}l4-10M${xb+2} ${YB+5}l4-10" stroke="#8a857d" stroke-width="1.2" fill="none"/>`;
+  ticks.forEach(([v,l])=>{g+=`<line x1="${x(v)}" x2="${x(v)}" y1="${YB}" y2="${YB+5}" stroke="#bdb7ae"/><text x="${x(v)}" y="${YB+24}" text-anchor="middle" font-family="var(--mono)" font-size="12.5" fill="#55514b">${l}</text>`;});
+  // reference: frontier models, same judge (pooled)
+  const refv=(S.view==='index'||S.view==='big')?CR.reduce((t,c)=>t+rate(D.rj[c]),0):rate(D.rj[S.view]);
+  g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(refv)}" y2="${y(refv)}" stroke="#8c867e" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  const refLab=T.ov.ref(V.unit==='%'?refv.toFixed(1)+'%':refv.toFixed(0)), refW=refLab.length*6.65+12;
+  // points
+  const all=(S.view==='big'?D.big:D.arms).map(a=>({a,px:x(xv(a)),py:y(score(a,S.view,j)),s:score(a,S.view,j)}));
+  let refBox=null;
+  for(const c of [[W-Rm-refW,y(refv)-21],[W-Rm-refW,y(refv)+5],[L+150,y(refv)-21],[L+150,y(refv)+5],[L+330,y(refv)-21],[L+330,y(refv)+5]]){
+    const b={x:c[0],y:c[1],w:refW,h:17};
+    if(b.y+b.h>YB-2) continue;
+    if(all.some(p=>p.px>b.x-8&&p.px<b.x+b.w+8&&p.py>b.y-8&&p.py<b.y+b.h+8)) continue;
+    refBox=b;break;
+  }
+  if(!refBox) refBox={x:W-Rm-refW,y:y(refv)-21,w:refW,h:17};
+  g+=`<rect x="${refBox.x}" y="${refBox.y}" width="${refW}" height="17" fill="#fff" opacity=".92"/><text x="${refBox.x+refW-5}" y="${refBox.y+13}" text-anchor="end" font-family="var(--mono)" font-size="11" fill="#55514b">${refLab}</text>`;
+  const Fr=frontier(S.view,mode,j), FK=new Set(Fr.map(a=>a.k));
+  const fp=Fr.map(a=>all.find(p=>p.a===a));
+  // frontier line
+  let d=`M${L} ${fp[0].py}L${fp[0].px} ${fp[0].py}`;
+  fp.slice(1).forEach(p=>d+=`L${p.px} ${p.py}`);
+  d+=`L${W-Rm} ${fp[fp.length-1].py}`;
+  let dom='',fr='';
+  all.filter(p=>!FK.has(p.a.k)).forEach(p=>{
+    dom+=p.a.kind==='o'
+      ?`<rect x="${p.px-4.5}" y="${p.py-4.5}" width="9" height="9" rx="1.5" fill="#fff" stroke="#8c867e" stroke-width="1.5"/>`
+      :`<rect x="${p.px-5}" y="${p.py-5}" width="10" height="10" rx="1.5" fill="#d8d3cc" stroke="#fff" stroke-width="1"/>`;
+  });
+  // labels with simple collision avoidance
+  const boxes=fp.map(p=>({x:p.px-15,y:p.py-13,w:30,h:26}));
+  boxes.push(refBox);
+  const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  let labs='';
+  const place=(p,isF)=>{
+    const t=p.a.name, w=t.length*6.7+18, h=24, off=isF?20:12;
+    const cands=[{x:p.px-w/2,y:p.py-off-h-4},{x:p.px-w/2,y:p.py+off+4},{x:p.px+off+4,y:p.py-h/2},{x:p.px-off-4-w,y:p.py-h/2},{x:p.px-w+10,y:p.py-off-h-4},{x:p.px-10,y:p.py+off+4},{x:p.px-10,y:p.py-off-h-4},{x:p.px-w+10,y:p.py+off+4}];
+    for(const c of cands){
+      const b={x:Math.min(Math.max(c.x,L+4),W-Rm-w-2),y:c.y,w,h};
+      if(b.y<2||b.y+h>YB-4) continue;
+      if(boxes.some(o=>hit(b,o))) continue;
+      boxes.push(b);
+      const cx=b.x+w/2, cy=b.y+h/2;
+      labs+=`<line x1="${p.px}" y1="${p.py}" x2="${Math.min(Math.max(p.px,b.x+8),b.x+w-8)}" y2="${cy}" stroke="${isF?'#1a73e8':'#bdb7ae'}" stroke-width="1"/>`+
+            `<rect x="${b.x}" y="${b.y}" width="${w}" height="${h}" rx="5" fill="#fff" stroke="#e3ded6"/>`+
+            `<text x="${cx}" y="${cy+4.3}" text-anchor="middle" font-family="var(--sans)" font-size="12.5" fill="#1f1d1a">${t}</text>`;
+      return;
+    }
+  };
+  fp.forEach(p=>place(p,1));
+  const extra=S.view==='big'?['big_base','big_compose','big_compose_prompt']:S.view==='index'?['edit_compose','base','edit_nh_all']:['base'];
+  extra.forEach(k=>{const p=all.find(q=>q.a.k===k);if(p&&!FK.has(k))place(p,0);});
+  fp.forEach(p=>{
+    const c=code(p.a.lev);
+    fr+=`<rect x="${p.px-13}" y="${p.py-11}" width="26" height="22" rx="4" fill="#fff" stroke="#1a73e8" stroke-width="2"/>`+
+        `<text x="${p.px}" y="${p.py+3.5}" text-anchor="middle" font-family="var(--mono)" font-weight="500" font-size="${c.length>2?8:10}" fill="#1f1d1a">${c}</text>`;
+  });
+  // hover groups
+  const groups=[];
+  all.forEach(p=>{const gq=groups.find(q=>Math.abs(q.px-p.px)<9&&Math.abs(q.py-p.py)<9);if(gq)gq.items.push(p);else groups.push({px:p.px,py:p.py,items:[p]});});
+  let hits='';
+  groups.forEach((q,i)=>{hits+=`<circle cx="${q.px}" cy="${q.py}" r="14" fill="transparent" data-g="${i}" tabindex="0" style="cursor:pointer;outline:none"/>`;});
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc($('chartTitle').textContent)}">${g}`+
+    `${dom}<path d="${d}" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linejoin="round"/>${labs}${fr}`+
+    `<circle id="hov" r="9" fill="none" stroke="#1f1d1a" stroke-width="1.5" style="display:none"/>${hits}</svg>`;
+  const wrap=$('chartWrap'), tip=$('tip');
+  [...wrap.querySelectorAll('svg')].forEach(n=>n.remove());
+  wrap.insertAdjacentHTML('afterbegin',svg);
+  const sv=wrap.querySelector('svg'), hov=sv.querySelector('#hov');
+  const show=el=>{
+    const q=groups[+el.dataset.g];
+    tip.innerHTML=q.items.sort((a,b)=>b.s-a.s).map(p=>`<b>${p.a.name}${p.a.kind==='o'?' (3 models)':''}</b>`+
+      `<div class="r"><span>${V.lab}</span><span>${fScore(p.s,S.view)}</span></div>`+
+      `<div class="r"><span>Build cost</span><span>${fCost(p.a.cost)}</span></div>`+
+      `<div class="r"><span>Build time</span><span>${fTime(p.a.min)}</span></div>`).join('<div class="sep"></div>');
+    tip.style.display='block';
+    const k=sv.clientWidth/W, tx=q.px*k, ty=q.py*k, sl=wrap.scrollLeft, vw=wrap.clientWidth;
+    const tw=tip.offsetWidth, th=tip.offsetHeight;
+    tip.style.left=Math.max(sl,Math.min(sl+vw-tw,(tx-sl)>vw/2?tx-tw-16:tx+16))+'px';
+    tip.style.top=Math.max(0,Math.min(sv.clientHeight-th,ty-th/2))+'px';
+    hov.setAttribute('cx',q.px);hov.setAttribute('cy',q.py);hov.setAttribute('r',q.items.some(p=>FK.has(p.a.k))?18:9);hov.style.display='';
+  };
+  const hide=()=>{tip.style.display='none';hov.style.display='none';};
+  sv.querySelectorAll('circle[data-g]').forEach(c=>{c.addEventListener('mouseenter',()=>show(c));c.addEventListener('focus',()=>show(c));c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide);});
+}
+
+// ------------------------------------------------------------------ all leaderboards
+function ciFig(j){
+  // forest plot: one row per arm, one panel per criterion; dot = pass rate, line = Wilson 95% interval
+  const R=ranked("big",j), W=1000, LW=196, pw=220, gap=48, rowH=30, top=34, H=top+R.length*rowH+30;
+  let s='';
+  R.forEach((a,i)=>{const yy=top+i*rowH+12;
+    s+=`<text x="0" y="${yy+4}" font-family="var(--sans)" font-size="13" fill="#1f1d1a">${a.name}</text>`;
+    if(i) s+=`<line x1="0" x2="${W}" y1="${yy-rowH/2}" y2="${yy-rowH/2}" stroke="#f2eee8"/>`;});
+  CR.forEach((c,ci)=>{
+    const x0=LW+ci*(pw+gap)+12, x=v=>x0+v/100*pw;
+    s+=`<text x="${x0}" y="14" font-family="var(--sans)" font-size="13" font-weight="600" fill="#1f1d1a">${CRN[c]}</text>`;
+    [0,25,50,75,100].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top-6}" y2="${H-26}" stroke="#ebe6de"/><text x="${x(v)}" y="${H-10}" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="#55514b">${v}%</text>`;});
+    R.forEach((a,i)=>{
+      const v=a[j][c], r=rate(v), yy=top+i*rowH+12;
+      s+=`<line x1="${x(v[2])}" x2="${x(v[3])}" y1="${yy}" y2="${yy}" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/>`+
+         `<circle cx="${x(r)}" cy="${yy}" r="5" fill="#1a73e8" stroke="#fff" stroke-width="2"><title>${a.name}, ${CRN[c]}: ${v[0]}/${v[1]} = ${r.toFixed(1)}% (95% interval ${v[2]}–${v[3]})</title></circle>`;
+    });
+  });
+  return `<svg viewBox="-4 0 ${W+16} ${H}" style="display:block;width:100%;min-width:720px;height:auto" role="img" aria-label="Pass rates with 95% intervals">${s}</svg>`;
+}
+function renderLB(){
+  const j=S.judge;
+  const R=ranked('index',j), rk=new Map(R.map((a,i)=>[a.k,i+1]));
+  const baseS=score(D.arms[0],'index',j);
+  const cols=[['rank','#','l'],['name','Arm','l'],['nh','NH'],['qr','QR'],['sa','SA'],['score','Index'],['other',j==='o'?'Cheap judge':'Strict judge'],['cost','Build $'],['min','Build time'],['roi','Pts per $'],['q','$ per query']];
+  const val=(a,k)=>k==='rank'?(rk.get(a.k)||99):k==='name'?a.name:k==='score'?score(a,'index',j):k==='other'?score(a,'index',j==='o'?'h':'o'):k==='cost'?a.cost:k==='min'?a.min:
+    k==='roi'?(a.cost?(score(a,'index',j)-baseS)/a.cost:(a.lev.length?1e9:-1e9)):k==='q'?D.qBase+(a.prompt?D.qPrompt:0):rate(a[j][k]);
+  const rows=D.arms.slice().sort((a,b)=>{const va=val(a,S.sort),vb=val(b,S.sort);return (typeof va==='string'?va.localeCompare(vb):va-vb)*S.dir||(rk.get(a.k)||99)-(rk.get(b.k)||99);});
+  const cell=(a,c)=>{const v=a[j][c];return `${Math.round(rate(v))}%${v[1]!==10?` <small>${v[0]}/${v[1]}</small>`:''}`;};
+  const body=rows.map(a=>{
+    const s=score(a,'index',j), roi=a.cost?((s-baseS)/a.cost):null;
+    return `<tr class="${a.kind==='o'?'unr':''}"><td class="l">${a.kind==='o'?'–':rk.get(a.k)}</td>`+
+      `<td class="l"><div class="nmrow">${glyph(a.lev)}<span class="t">${a.name}${a.kind==='o'?'<span class="tag">3 models</span>':a.kind==='s'?'<span class="tag">single edit</span>':''}</span></div></td>`+
+      `<td>${cell(a,'nh')}</td><td>${cell(a,'qr')}</td><td>${cell(a,'sa')}</td><td><b>${Math.round(s)}</b></td><td>${Math.round(score(a,'index',j==='o'?'h':'o'))}</td>`+
+      `<td>${fCost(a.cost)}</td><td>${fTime(a.min)}</td><td>${roi===null?(a.lev.length?'free':'–'):(roi>=0?'+':'−')+Math.abs(roi).toFixed(roi>=10||roi<=-10?0:2)}</td><td>$${(D.qBase+(a.prompt?D.qPrompt:0)).toFixed(4)}</td></tr>`;
+  }).join('');
+  const head=cols.map(([k,l,cl])=>`<th class="srt ${cl||''} ${S.sort===k?'on':''}" data-s="${k}">${l}${S.sort===k?(S.dir<0?' ↓':' ↑'):''}</th>`).join('');
+  // power check table
+  const bigRows=ranked('big',j).map((a,i)=>{
+    const c=x=>{const v=a[j][x];return `<td>${rate(v).toFixed(1)}% <small>${v[0]}/${v[1]}</small></td><td><small>${v[2].toFixed(1)}–${v[3].toFixed(1)}</small></td>`;};
+    return `<tr><td class="l">${i+1}</td><td class="l"><div class="nmrow">${glyph(a.lev)}<span class="t">${a.name}</span></div></td>${c('nh')}${c('qr')}${c('sa')}<td><b>${Math.round(score(a,'big',j))}</b></td></tr>`;}).join('');
+  // specificity
+  const tgt={edit_nh_all:'nh',edit_qr_all:'qr',edit_sa_all:'sa',edit_inti_nh_all:'nh'};
+  const specRows=D.arms.filter(a=>a.kind==='s').map(a=>`<tr><td class="l"><div class="nmrow">${glyph(a.lev)}<span class="t">${a.name}</span></div></td><td class="l">${CRN[tgt[a.k]]}</td>`+
+    CR.map(c=>`<td>${tgt[a.k]===c?'<span class="tgt">':''}${Math.round(rate(a[j][c]))}%${tgt[a.k]===c?'</span>':''}</td>`).join('')+`<td><b>${Math.round(score(a,'index',j))}</b></td></tr>`).join('')+
+    `<tr class="unr"><td class="l"><div class="nmrow">${glyph([])}<span class="t">Qwen3-8B base</span></div></td><td class="l">–</td>${CR.map(c=>`<td>${Math.round(rate(D.arms[0][j][c]))}%</td>`).join('')}<td>${Math.round(baseS)}</td></tr>`;
+  const coll=D.hscq.map(r=>{const f=v=>v[0]===null?'n/a <small>0/30</small>':`${v[0]}% <small>n=${v[1]}</small>`;return `<tr><td class="l"><div class="nmrow">${glyph(r[2])}<span class="t">${r[1]}${r[0]==='edit'?'<span class="tag">3 models</span>':''}</span></div></td><td>${f(r[3])}</td><td>${f(r[4])}</td></tr>`;}).join('');
+  const fr=D.inti.map(m=>`<tr><td class="l">${m[0]}</td><td><b>${m[1][0].toFixed(1)}%</b> <small>${m[1][1]}/${m[1][2]}</small></td>`+['nh','qr','sa','hs','cq'].map(c=>`<td>${m[2][c][0].toFixed(1)}% <small>n=${m[2][c][1]}</small></td>`).join('')+`</tr>`).join('')+
+    `<tr><td class="l"><b>${T.lb.front.pooled}</b></td><td>–</td>`+['nh','qr','sa','hs','cq'].map(c=>`<td><b>${rate(D.rj[c]).toFixed(1)}%</b> <small>${D.rj[c][0]}/${D.rj[c][1]}</small></td>`).join('')+`</tr>`;
+  const A=D.agree;
+  const agRows=A.panels.map(p=>`<tr><td class="l">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td><b>${(100*p[2]/p[1]).toFixed(1)}%</b></td></tr>`).join('')+
+    `<tr><td class="l"><b>All</b></td><td>${A.n.toLocaleString()}</td><td>${A.agree.toLocaleString()}</td><td><b>${(100*A.agree/A.n).toFixed(1)}%</b></td></tr>`;
+  const seg=`<div class="seg" id="judgeSeg"><button data-j="o" class="${j==='o'?'on':''}">Strict judge</button><button data-j="h" class="${j==='h'?'on':''}">Cheap judge</button></div>`;
+  const note=p=>T.lean?'':`<div class="secnote">${p}</div>`;
+  $('p-leaderboards').innerHTML=
+    `<div class="pagehead"><div class="kick">All Leaderboards</div><h1>${T.lb.h}</h1>${T.lean?'':T.lb.intro}</div>`+
+    `<div class="toc"><a href="#lb-arms">Lever arms</a><a href="#lb-big">Power check</a><a href="#lb-spec">Single edits</a><a href="#lb-coll">Collateral criteria</a><a href="#lb-front">Frontier models</a><a href="#lb-agree">Judge agreement</a></div>`+
+    `<div class="card sec" id="lb-arms"><h3>${T.lb.arms.h}</h3>${note(T.lb.arms.p)}<div class="toolbar"><span class="lab">Judge</span>${seg}</div>`+
+      `<div class="tw"><table class="dt" id="armTable"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div>`+
+    `<div class="card sec" id="lb-big"><h3>${T.lb.big.h}</h3>${note(T.lb.big.p)}`+
+      `<div class="tw"><table class="dt"><thead><tr><th class="l">#</th><th class="l">Arm</th><th>NH</th><th>95%</th><th>QR</th><th>95%</th><th>SA</th><th>95%</th><th>Index</th></tr></thead><tbody>${bigRows}</tbody></table></div>`+
+      `<div class="fig">${ciFig(j)}</div>${T.lean?'':`<div class="figcap">${T.lb.big.cap}</div>`}</div>`+
+    `<div class="card sec" id="lb-spec"><h3>${T.lb.spec.h}</h3>${note(T.lb.spec.p)}`+
+      `<div class="tw"><table class="dt"><thead><tr><th class="l">Edit</th><th class="l">Target</th><th>NH</th><th>QR</th><th>SA</th><th>Index</th></tr></thead><tbody>${specRows}</tbody></table></div></div>`+
+    `<div class="card sec" id="lb-coll"><h3>${T.lb.coll.h}</h3>${note(T.lb.coll.p)}`+
+      `<div class="tw"><table class="dt" style="max-width:720px"><thead><tr><th class="l">Arm</th><th>Hard and soft skills</th><th>Coaching question</th></tr></thead><tbody>${coll}</tbody></table></div></div>`+
+    `<div class="card sec" id="lb-front"><h3>${T.lb.front.h}</h3>${note(T.lb.front.p)}`+
+      `<div class="tw"><table class="dt"><thead><tr><th class="l">Model</th><th>All 53 criteria</th><th>NH</th><th>QR</th><th>SA</th><th>Hard-soft</th><th>Coaching</th></tr></thead><tbody>${fr}</tbody></table></div></div>`+
+    `<div class="card sec" id="lb-agree"><h3>${T.lb.agree.h}</h3>${note(T.lb.agree.p)}`+
+      `<div class="tiles"><div class="tile"><div class="v">${(100*A.agree/A.n).toFixed(1)}%</div><div class="k">${T.lb.agree.t1}</div></div><div class="tile"><div class="v">${A.strictOnly} : ${A.cheapOnly}</div><div class="k">${T.lb.agree.t2}</div></div>`+
+      `<div class="tile"><div class="v">${A.r.toFixed(2)}</div><div class="k">${T.lb.agree.t3}</div></div><div class="tile"><div class="v">0</div><div class="k">${T.lb.agree.t4}</div></div></div>`+
+      `<div class="tw"><table class="dt" style="max-width:720px"><thead><tr><th class="l">Panel</th><th>Pairs</th><th>Same verdict</th><th>Agreement</th></tr></thead><tbody>${agRows}</tbody></table></div></div>`;
+}
+
+// ------------------------------------------------------------------ lever fit / next / methodology
+const tagM='<div class="eyebrow">Measured</div>', tagH='<div class="eyebrow">Hypothesis</div>';
+function renderFit(){
+  const F=T.fit;
+  const t1=F.rows.map(r=>`<tr><td class="l wrap"><b>${r[0]}</b><br>${r[1]}</td><td class="l wrap">${r[2]}</td><td class="l wrap">${r[3]}</td><td class="l wrap">${r[4]}</td></tr>`).join('');
+  const t2=F.fam.map(r=>`<tr><td class="l wrap"><b>${r[0]}</b></td><td>${r[1]}</td><td class="l wrap">${r[2]}</td><td class="l wrap">${r[3]}</td><td class="l wrap">${r[4]}</td></tr>`).join('');
+  const lean=T.lean, nt=p=>lean?'':`<div class="secnote">${p}</div>`;
+  $('p-fit').innerHTML=`<div class="pagehead"><div class="kick">Lever fit</div><h1>${F.h}</h1>${lean?'':F.intro}</div>`+
+    `<div class="card sec">${tagM}<h3>${F.t1h}</h3>${nt(F.t1p)}<div class="tw"><table class="dt"><thead><tr><th class="l">Criterion</th><th class="l">Best lever</th><th class="l">Also works</th><th class="l">Fails or does damage</th></tr></thead><tbody>${t1}</tbody></table></div>`+
+    (lean?'':`<h4>${F.patH}</h4><div class="prose">${F.pat}</div>`)+`</div>`+
+    `<div class="card sec">${tagH}<h3>${F.t2h}</h3>${nt(F.t2p)}<div class="tw"><table class="dt"><thead><tr><th class="l">Family</th><th>Criteria</th><th class="l">Lever to try first</th><th class="l">Reason</th><th class="l">Evidence</th></tr></thead><tbody>${t2}</tbody></table></div>`+
+    (lean?'':`<h4>${F.botH}</h4><div class="prose">${F.bot}</div>`)+`</div>`;
+}
+function renderNext(){
+  const N=T.next;
+  const gap=N.gap.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l wrap">${r[1]}</td><td>${r[2]}</td><td class="l wrap">${r[3]}</td></tr>`).join('');
+  const hy=N.hyps.map((h,i)=>`<div class="hyp"><div class="no">${String(i+1).padStart(2,'0')}</div><div><h4>${h.t}</h4>${h.b}<div class="test"><b>${N.testLab}</b> ${h.test}</div></div></div>`).join('');
+  const lean=T.lean, nt=p=>lean?'':`<div class="secnote">${p}</div>`;
+  const hyT=`<div class="tw"><table class="dt"><thead><tr><th class="l">#</th><th class="l">Hypothesis</th><th class="l">First test</th></tr></thead><tbody>`+
+    N.hyps.map((h,i)=>`<tr><td class="l" style="vertical-align:top">${i+1}</td><td class="l wrap"><b>${h.t}</b></td><td class="l wrap" style="max-width:640px">${h.test}</td></tr>`).join('')+`</tbody></table></div>`;
+  $('p-next').innerHTML=`<div class="pagehead"><div class="kick">Next steps</div><h1>${N.h}</h1>${lean?'':N.intro}</div>`+
+    `<div class="card sec">${tagM}<h3>${N.gapH}</h3>${nt(N.gapP)}<div class="tw"><table class="dt"><thead><tr><th class="l">Criterion</th><th class="l">Best single model</th><th>Score</th><th class="l">Open gap</th></tr></thead><tbody>${gap}</tbody></table></div></div>`+
+    `<div class="card sec">${tagH}<h3>${N.hypH}</h3>`+(lean?hyT:`${nt(N.hypP)}${hy}<div class="hyp"><div class="no"></div><div><h4>${N.orderH}</h4>${N.order}</div></div>`)+`</div>`;
+}
+function topFig(){
+  const R=ranked('index','o').slice(0,10), W=760, rowH=30, L=250, H=R.length*rowH+8;
+  const x=v=>L+v/300*(W-L-50);
+  let s='';
+  R.forEach((a,i)=>{const v=score(a,'index','o'), yy=i*rowH+6;
+    s+=`<text x="0" y="${yy+13}" font-family="var(--mono)" font-size="11.5" fill="#8a857d">${String(i+1).padStart(2,'0')}</text><text x="26" y="${yy+13}" font-family="var(--sans)" font-size="13" fill="#1f1d1a">${a.name}</text>`+
+       `<path d="M${L} ${yy+3}h${x(v)-L-4}a4 4 0 014 4v4a4 4 0 01-4 4h${-(x(v)-L-4)}z" fill="#1a73e8"><title>${a.name}: ${Math.round(v)}</title></path>`+
+       `<text x="${x(v)+8}" y="${yy+14}" font-family="var(--mono)" font-size="12" fill="#1f1d1a">${Math.round(v)}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;min-width:560px;max-width:${W}px;height:auto" role="img" aria-label="Top 10 single models on the Lever Index">${s}</svg>`;
+}
+function renderMeth(){
+  const M=T.meth;
+  const fill=h=>h.replace('{{fig1}}',`<div class="fig">${topFig()}</div>`).replace('{{fig2}}',`<div class="fig">${ciFig('o')}</div>`)
+    .replace('{{flow}}',`<div class="fig"><div class="flow">${M.flow.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div></div>`);
+  const toc=M.secs.map((s,i)=>`<a href="#m-${i+1}">${String(i+1).padStart(2,'0')} ${s.t}</a>`).join('');
+  $('p-methodology').innerHTML=`<div class="pagehead"><div class="kick">Methodology</div><h1>${M.h}</h1>${fill(M.intro)}</div>`+
+    `<div class="toc">${toc}</div>`+
+    M.secs.map((s,i)=>`<div class="card sec" id="m-${i+1}"><h3><span class="no">${String(i+1).padStart(2,'0')}</span>${s.t}</h3><div class="prose">${fill(s.b)}</div></div>`).join('');
+}
+
+// ------------------------------------------------------------------ wiring
+function init(){
+  initNav();renderOverview();renderLB();renderFit();renderNext();renderMeth();
+  $('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.view=b.dataset.k;renderOverview();}});
+  $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;renderOverview();}});
+  $('viewAll').addEventListener('click',()=>go('leaderboards',S.view==='big'?'lb-big':null));
+  $('p-leaderboards').addEventListener('click',e=>{
+    const jb=e.target.closest('#judgeSeg button');if(jb){S.judge=jb.dataset.j;renderLB();return;}
+    const th=e.target.closest('#armTable th.srt');if(th){const k=th.dataset.s;if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=(k==='rank'||k==='name'||k==='cost'||k==='min'||k==='q')?1:-1;}renderLB();return;}
+  });
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);
+    if(PAGES.some(p=>p[0]===h)){e.preventDefault();go(h);}
+    else if($(h)){e.preventDefault();$(h).scrollIntoView({behavior:'smooth',block:'start'});}});
+  let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{$('tip').style.display='none';},100);});
+  const h=location.hash.slice(1);go(PAGES.some(p=>p[0]===h)?h:'overview');
+}
+init();
+
+</script>
+</body>
+</html>
